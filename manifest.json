@@ -1,10 +1,11 @@
 {
   "name": "RiverAtlas US",
   "short_name": "RiverAtlas",
-  "description": "Interactive topographic atlas for studying U.S. river routes",
+  "description": "Interactive topographic atlas for studying American river routes",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
   "icons": [

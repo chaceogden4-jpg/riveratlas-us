@@ -1,14 +1,15 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#0f172a" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>RiverAtlas US v4 — Nationwide USGS 1:1M Topographic River Atlas</title>
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>RiverAtlas US — Topographic River Atlas</title>
 
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M16 48 C26 38, 22 28, 34 22 C42 18, 44 14, 48 12' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M26 36 C34 34, 42 36, 50 42' fill='none' stroke='%232dd4bf' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='48' cy='12' r='4' fill='%2310b981'/%3E%3Ccircle cx='16' cy='48' r='4' fill='%23f59e0b'/%3E%3C/svg%3E" />
@@ -89,7 +90,7 @@
     .river-label-pill.tier-usgs {
       font-size: 10.5px;
       padding: 1.5px 6.5px;
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.82);
       border-color: rgba(56, 189, 248, 0.35);
     }
     .river-label-pill.selected {
@@ -212,14 +213,14 @@
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-2 pointer-events-auto">
 
       <!-- Left: Compact Brand Badge -->
-      <div id="brandBadge" class="flex items-center gap-2 bg-slate-900/88 backdrop-blur-md border border-slate-700/75 rounded-xl shadow-lg px-3 py-2 shrink-0">
+      <div id="brandBadge" class="flex items-center gap-2 bg-slate-900/90 backdrop-blur-md border border-slate-700/75 rounded-xl shadow-lg px-3 py-2 shrink-0">
         <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]"></span>
         <span class="text-xs sm:text-sm font-bold tracking-tight text-white">RiverAtlas <span class="text-sky-400">US</span></span>
       </div>
 
       <!-- Collapsible Nationwide Search Bar -->
       <div id="searchContainer" class="hidden relative flex-1 min-w-0">
-        <div class="flex items-center bg-slate-900/94 backdrop-blur-md border border-sky-500/60 rounded-xl shadow-lg px-3 py-2">
+        <div class="flex items-center bg-slate-900/95 backdrop-blur-md border border-sky-500/60 rounded-xl shadow-lg px-3 py-2">
           <svg id="searchIcon" class="w-4 h-4 text-sky-400 shrink-0 mr-2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
@@ -240,7 +241,7 @@
             </svg>
           </button>
         </div>
-        <ul id="searchResults" class="hidden absolute left-0 right-0 mt-1.5 max-h-72 overflow-y-auto bg-slate-900/96 backdrop-blur-md border border-slate-700/80 rounded-xl shadow-2xl divide-y divide-slate-800 z-[1100]"></ul>
+        <ul id="searchResults" class="hidden absolute left-0 right-0 mt-1.5 max-h-72 overflow-y-auto bg-slate-900/95 backdrop-blur-md border border-slate-700/80 rounded-xl shadow-2xl divide-y divide-slate-800 z-[1100]"></ul>
       </div>
 
       <!-- Right Action Buttons -->
@@ -248,7 +249,7 @@
         <!-- Search Trigger Button -->
         <button
           id="openSearchBtn"
-          class="flex items-center justify-center p-2.5 rounded-xl bg-slate-900/88 hover:bg-slate-800 text-sky-400 shadow-lg border border-slate-700/75 backdrop-blur-md transition active:scale-95"
+          class="flex items-center justify-center p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-sky-400 shadow-lg border border-slate-700/75 backdrop-blur-md transition active:scale-95"
           aria-label="Search any US river"
           title="Search any US river"
         >
@@ -272,7 +273,7 @@
         <!-- Regional Drills Button -->
         <button
           id="drillsBtn"
-          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900/88 hover:bg-slate-800 text-slate-100 text-xs font-semibold shadow-lg border border-slate-700/75 backdrop-blur-md transition active:scale-95"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-100 text-xs font-semibold shadow-lg border border-slate-700/75 backdrop-blur-md transition active:scale-95"
           title="Regional River Drills"
         >
           <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -284,7 +285,7 @@
         <!-- Layers / Settings Button -->
         <button
           id="layersBtn"
-          class="flex items-center justify-center p-2.5 rounded-xl bg-slate-900/88 hover:bg-slate-800 text-slate-100 shadow-lg border border-slate-700/75 backdrop-blur-md transition active:scale-95"
+          class="flex items-center justify-center p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-100 shadow-lg border border-slate-700/75 backdrop-blur-md transition active:scale-95"
           aria-label="Map Layers and Settings"
           title="Map Layers & Settings"
         >
@@ -402,6 +403,2343 @@
           <svg id="watershedChevron" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
           </svg>
-          <span>Show Watershed Info</span>
+          <span id="watershedToggleText">Show Watershed Info</span>
         </button>
-        <div id="drawerWatershedBox" class="hidden mt-2 p-2.5 rounded-xl bg-slate-800/85 border border-slate-700/70 text-xs text-slate-300 grid grid-cols-1
+        <div id="drawerWatershedBox" class="hidden mt-2 p-2.5 rounded-xl bg-slate-800/80 border border-slate-700/70 text-xs text-slate-300 space-y-1">
+          <div><span class="text-slate-400">Basin:</span> <span id="drawerBasin" class="text-white font-semibold"></span></div>
+          <div><span class="text-slate-400">Headwaters:</span> <span id="drawerSource" class="text-emerald-300 font-medium"></span></div>
+          <div><span class="text-slate-400">Mouth:</span> <span id="drawerMouth" class="text-sky-300 font-medium"></span></div>
+        </div>
+      </div>
+
+      <!-- Bottom Action Buttons -->
+      <div class="mt-3.5 pt-3 border-t border-slate-800 flex items-center gap-2">
+        <button id="fitRouteBtn" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition active:scale-95">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/>
+          </svg>
+          Fit Full Route
+        </button>
+        <button id="markStudiedBtn" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold text-xs border border-slate-700 transition active:scale-95">
+          Mark Studied
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYERS & SETTINGS DRAWER (Slide-Over) -->
+  <div id="layersOverlay" class="hidden fixed inset-0 z-[1200] bg-slate-950/60 backdrop-blur-xs">
+    <aside class="absolute right-0 top-0 bottom-0 w-80 max-w-[88vw] bg-slate-900 border-l border-slate-800 shadow-2xl flex flex-col safe-top safe-bottom">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
+        <h3 class="text-sm font-bold text-white tracking-tight">Map Layers & Settings</h3>
+        <button id="closeLayersBtn" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300" aria-label="Close layers drawer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 space-y-5 no-scrollbar">
+        <!-- Basemap Selection -->
+        <div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Topographic Basemap</div>
+          <div class="grid grid-cols-1 gap-1.5" id="basemapOptions">
+            <button data-basemap="esriTopo" class="basemap-btn text-left px-3 py-2 rounded-xl border text-xs font-medium transition">Esri World Topo <span class="block text-[10px] text-slate-400 font-normal">Clean terrain + subtle labels</span></button>
+            <button data-basemap="hillshade" class="basemap-btn text-left px-3 py-2 rounded-xl border text-xs font-medium transition">Pure Relief (Hillshade) <span class="block text-[10px] text-slate-400 font-normal">Clutter-free valleys & ridges</span></button>
+            <button data-basemap="usgsTopo" class="basemap-btn text-left px-3 py-2 rounded-xl border text-xs font-medium transition">USGS National Topo <span class="block text-[10px] text-slate-400 font-normal">Official US Geological Survey</span></button>
+            <button data-basemap="openTopo" class="basemap-btn text-left px-3 py-2 rounded-xl border text-xs font-medium transition">OpenTopoMap <span class="block text-[10px] text-slate-400 font-normal">Contour lines & elevation colors</span></button>
+            <button data-basemap="satellite" class="basemap-btn text-left px-3 py-2 rounded-xl border text-xs font-medium transition">Satellite Imagery <span class="block text-[10px] text-slate-400 font-normal">Esri World Imagery</span></button>
+          </div>
+        </div>
+
+        <!-- River Detail Density -->
+        <div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">River Detail Level</div>
+          <div class="grid grid-cols-2 gap-1.5" id="densityOptions">
+            <button data-density="auto" class="density-btn px-2.5 py-2 rounded-xl border text-xs font-semibold transition">Auto (Hybrid)</button>
+            <button data-density="major" class="density-btn px-2.5 py-2 rounded-xl border text-xs font-semibold transition">Major Only</button>
+            <button data-density="regional" class="density-btn px-2.5 py-2 rounded-xl border text-xs font-semibold transition">Regional 4×</button>
+            <button data-density="usgs" class="density-btn px-2.5 py-2 rounded-xl border text-xs font-semibold transition">USGS 1:1M</button>
+          </div>
+          <p class="mt-1.5 text-[11px] text-slate-400">Auto shows clean major rivers zoomed out, then smoothly activates live nationwide USGS 1:1M data at zoom 7+.</p>
+        </div>
+
+        <!-- Toggles -->
+        <div class="space-y-2.5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Overlays & Filters</div>
+
+          <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-800/60 border border-slate-800 cursor-pointer">
+            <div>
+              <div class="text-xs font-semibold text-slate-100">Include Creeks & Streams</div>
+              <div class="text-[10px] text-slate-400">Show creeks/brooks in USGS 1:1M mode</div>
+            </div>
+            <input id="toggleCreeks" type="checkbox" class="w-4 h-4 accent-sky-500 rounded cursor-pointer" />
+          </label>
+
+          <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-800/60 border border-slate-800 cursor-pointer">
+            <div>
+              <div class="text-xs font-semibold text-slate-100">Continental Divide & Ranges</div>
+              <div class="text-[10px] text-slate-400">Ridge line & mountain range labels</div>
+            </div>
+            <input id="toggleTerrain" type="checkbox" checked class="w-4 h-4 accent-sky-500 rounded cursor-pointer" />
+          </label>
+
+          <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-800/60 border border-slate-800 cursor-pointer">
+            <div>
+              <div class="text-xs font-semibold text-slate-100">Watershed Colors</div>
+              <div class="text-[10px] text-slate-400">Color-code rivers by drainage basin</div>
+            </div>
+            <input id="toggleWatershedColors" type="checkbox" class="w-4 h-4 accent-sky-500 rounded cursor-pointer" />
+          </label>
+
+          <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-slate-800/60 border border-slate-800 cursor-pointer">
+            <div>
+              <div class="text-xs font-semibold text-slate-100">US State Borders</div>
+              <div class="text-[10px] text-slate-400">Subtle state boundary reference lines</div>
+            </div>
+            <input id="toggleStates" type="checkbox" checked class="w-4 h-4 accent-sky-500 rounded cursor-pointer" />
+          </label>
+        </div>
+
+        <!-- Study Progress -->
+        <div class="p-3 rounded-xl bg-slate-800/60 border border-slate-800">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="font-semibold text-slate-200">Studied Rivers</span>
+            <span id="studiedCountText" class="text-emerald-400 font-bold">0 studied</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-950 overflow-hidden">
+            <div id="studiedProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <button id="resetProgressBtn" class="mt-2.5 text-[11px] text-rose-400 hover:text-rose-300 font-medium">Reset studied tracker</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- REGIONAL DRILLS MODAL -->
+  <div id="drillsModal" class="hidden fixed inset-0 z-[1300] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3.5 border-b border-slate-800">
+        <div>
+          <h3 class="text-base font-bold text-white">Regional River Drills</h3>
+          <p class="text-xs text-slate-400">Labels hide automatically. Tap each river's route.</p>
+        </div>
+        <button id="closeDrillsModalBtn" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="drillRegionsList" class="p-4 space-y-2 max-h-[65dvh] overflow-y-auto no-scrollbar"></div>
+    </div>
+  </div>
+
+  <!-- DRILL COMPLETE SUMMARY MODAL -->
+  <div id="drillSummaryModal" class="hidden fixed inset-0 z-[1350] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl p-5 text-center">
+      <div class="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-400 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+      <h3 id="summaryTitle" class="text-lg font-bold text-white">Drill Complete!</h3>
+      <p id="summarySubtitle" class="text-xs text-slate-400 mt-0.5"></p>
+      <div class="grid grid-cols-3 gap-2 my-4">
+        <div class="bg-slate-800/80 rounded-xl p-2.5">
+          <div class="text-[10px] uppercase text-slate-400">First-Try</div>
+          <div id="summaryScore" class="text-base font-bold text-emerald-400">0/0</div>
+        </div>
+        <div class="bg-slate-800/80 rounded-xl p-2.5">
+          <div class="text-[10px] uppercase text-slate-400">Accuracy</div>
+          <div id="summaryAcc" class="text-base font-bold text-sky-400">0%</div>
+        </div>
+        <div class="bg-slate-800/80 rounded-xl p-2.5">
+          <div class="text-[10px] uppercase text-slate-400">Best Streak</div>
+          <div id="summaryStreak" class="text-base font-bold text-amber-400">0</div>
+        </div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <button id="retryMissedBtn" class="hidden w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition">Retry Missed Rivers</button>
+        <button id="replayRegionBtn" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition">Play Region Again</button>
+        <button id="closeSummaryBtn" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-xs transition">Back to Map</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // =========================================================================
+    // 1. CURATED US RIVERS DATABASE (Downstream order: Source -> Mouth)
+    // =========================================================================
+    const BASIN_COLORS = {
+      'Mississippi Basin': '#0284c7',
+      'Colorado Basin': '#d97706',
+      'Columbia / PNW': '#059669',
+      'Gulf / Rio Grande': '#dc2626',
+      'Atlantic Slope': '#7c3aed',
+      'Great Basin / California': '#0891b2'
+    };
+
+    const CURATED_RIVERS = [
+      {
+        id: 'mississippi', name: 'Mississippi River', aliases: ['Mississippi'],
+        tier: 1, lengthMi: 2340, states: 'MN, WI, IA, IL, MO, KY, TN, AR, MS, LA',
+        basin: 'Mississippi Basin', source: 'Lake Itasca, MN (1,475 ft)', mouth: 'Gulf of Mexico (0 ft)', elevDrop: '1,475 ft drop',
+        flowsInto: null, tributaries: ['Missouri River', 'Ohio River', 'Arkansas River', 'Red River of the South', 'Illinois River', 'Des Moines River', 'Minnesota River', 'Wisconsin River'],
+        regions: ['all', 'mississippi'],
+        topoNote: 'Drains 41% of the contiguous US. Flows south down the glacial Upper Mississippi valley, swells dramatically after joining the Missouri and Ohio, and meanders across a vast alluvial floodplain to the Louisiana delta.',
+        coords: [[47.24,-95.21],[47.47,-94.88],[46.35,-94.20],[44.98,-93.26],[44.45,-92.27],[43.81,-91.25],[42.50,-90.66],[41.52,-90.57],[40.39,-91.38],[38.89,-90.18],[38.62,-90.18],[37.00,-89.17],[35.15,-90.06],[33.77,-91.07],[32.35,-90.89],[31.56,-91.41],[30.45,-91.19],[29.95,-90.07],[29.15,-89.25]]
+      },
+      {
+        id: 'missouri', name: 'Missouri River', aliases: ['Missouri'],
+        tier: 1, lengthMi: 2341, states: 'MT, ND, SD, NE, IA, KS, MO',
+        basin: 'Mississippi Basin', source: 'Three Forks, MT (4,045 ft)', mouth: 'Mississippi River near St. Louis, MO (400 ft)', elevDrop: '3,645 ft drop',
+        flowsInto: 'Mississippi River', tributaries: ['Yellowstone River', 'Platte River', 'Kansas River', 'Cheyenne River', 'Milk River', 'James River (Dakotas)'],
+        regions: ['all', 'mississippi'],
+        topoNote: 'Longest river in North America. Born where the Jefferson, Madison, and Gallatin meet in the Montana Rockies, it arcs east across the northern Great Plains before swinging southeast along glacial moraine bluffs to St. Louis.',
+        coords: [[45.93,-111.50],[46.65,-111.90],[47.50,-111.30],[47.95,-110.50],[47.65,-108.68],[48.05,-106.40],[47.98,-104.04],[47.50,-101.40],[46.81,-100.80],[44.36,-100.35],[43.05,-98.55],[42.87,-97.39],[42.49,-96.42],[41.26,-95.92],[39.77,-94.86],[39.11,-94.58],[38.97,-92.75],[38.58,-92.17],[38.81,-90.12]]
+      },
+      {
+        id: 'ohio', name: 'Ohio River', aliases: ['Ohio'],
+        tier: 1, lengthMi: 981, states: 'PA, OH, WV, KY, IN, IL',
+        basin: 'Mississippi Basin', source: 'Pittsburgh, PA (730 ft)', mouth: 'Mississippi River at Cairo, IL (290 ft)', elevDrop: '440 ft drop',
+        flowsInto: 'Mississippi River', tributaries: ['Allegheny River', 'Monongahela River', 'Wabash River', 'Tennessee River', 'Cumberland River', 'Kentucky River', 'Scioto River'],
+        regions: ['all', 'mississippi', 'east'],
+        topoNote: 'Formed at Pittsburgh where the Allegheny and Monongahela unite. Carves along the western flank of the Appalachian Plateau and delivers the largest water volume of any Mississippi tributary.',
+        coords: [[40.44,-80.01],[40.69,-80.30],[40.07,-80.73],[39.42,-81.46],[38.84,-82.14],[38.42,-82.44],[38.73,-83.00],[39.10,-84.51],[38.73,-85.38],[38.26,-85.76],[37.97,-87.57],[37.09,-88.60],[37.00,-89.17]]
+      },
+      {
+        id: 'arkansas', name: 'Arkansas River', aliases: ['Arkansas'],
+        tier: 1, lengthMi: 1469, states: 'CO, KS, OK, AR',
+        basin: 'Mississippi Basin', source: 'Leadville, CO (10,150 ft)', mouth: 'Mississippi River, AR (112 ft)', elevDrop: '10,038 ft drop',
+        flowsInto: 'Mississippi River', tributaries: ['Canadian River', 'Cimarron River', 'Neosho River'],
+        regions: ['all', 'mississippi'],
+        topoNote: 'Plunges off the Sawatch Range through the sheer granite walls of Royal Gorge before straightening across the High Plains of Kansas and cutting between the Ozark and Ouachita Mountains.',
+        coords: [[39.25,-106.30],[38.53,-106.00],[38.44,-105.24],[38.25,-104.61],[38.07,-102.62],[37.97,-100.87],[38.35,-98.76],[37.69,-97.34],[36.15,-95.99],[35.39,-94.42],[35.24,-93.13],[34.75,-92.28],[33.77,-91.07]]
+      },
+      {
+        id: 'red-south', name: 'Red River of the South', aliases: ['Red River', 'Red'],
+        tier: 1, lengthMi: 1360, states: 'TX, OK, AR, LA',
+        basin: 'Mississippi Basin', source: 'Texas Panhandle (3,600 ft)', mouth: 'Atchafalaya / Mississippi, LA (35 ft)', elevDrop: '3,565 ft drop',
+        flowsInto: 'Mississippi River', tributaries: ['Washita River', 'Ouachita River'],
+        regions: ['all', 'mississippi', 'gulf'],
+        topoNote: 'Rises in the red Permian clay canyons of the Texas Panhandle, traces the jagged Texas–Oklahoma border, and swings south through Louisiana into the Atchafalaya distributary system.',
+        coords: [[34.95,-101.90],[34.55,-100.10],[34.15,-98.50],[33.85,-96.55],[33.72,-94.85],[33.58,-94.04],[32.51,-93.74],[31.76,-93.09],[31.31,-92.44],[31.01,-91.75]]
+      },
+      {
+        id: 'rio-grande', name: 'Rio Grande', aliases: ['Río Grande', 'Rio Bravo'],
+        tier: 1, lengthMi: 1896, states: 'CO, NM, TX',
+        basin: 'Gulf / Rio Grande', source: 'San Juan Mountains, CO (12,000 ft)', mouth: 'Gulf of Mexico at Brownsville, TX (0 ft)', elevDrop: '12,000 ft drop',
+        flowsInto: null, tributaries: ['Pecos River'],
+        regions: ['all', 'west', 'gulf'],
+        topoNote: 'Starts high in Colorado’s San Juan Mountains, slices straight down the tectonic Rio Grande Rift through New Mexico, carves the limestone canyons of Big Bend, and forms the entire Texas–Mexico border.',
+        coords: [[37.80,-107.50],[37.68,-106.64],[37.47,-105.87],[36.41,-105.73],[35.69,-106.20],[35.08,-106.66],[34.06,-106.89],[33.13,-107.25],[31.76,-106.49],[30.65,-105.00],[29.56,-104.41],[29.15,-103.52],[29.19,-102.90],[29.78,-101.55],[29.36,-100.90],[28.70,-100.50],[27.51,-99.51],[26.37,-98.80],[25.90,-97.50],[25.96,-97.14]]
+      },
+      {
+        id: 'colorado', name: 'Colorado River', aliases: ['Colorado'],
+        tier: 1, lengthMi: 1450, states: 'CO, UT, AZ, NV, CA',
+        basin: 'Colorado Basin', source: 'La Poudre Pass, CO (10,184 ft)', mouth: 'Gulf of California (0 ft)', elevDrop: '10,184 ft drop',
+        flowsInto: null, tributaries: ['Green River', 'San Juan River', 'Gila River', 'Little Colorado River', 'Gunnison River'],
+        regions: ['all', 'west'],
+        topoNote: 'Master sculptor of the Colorado Plateau. Flows southwest off the Continental Divide through Moab, Lake Powell, and the mile-deep Grand Canyon before dropping south along the California–Arizona desert border.',
+        coords: [[40.47,-105.83],[40.07,-106.38],[39.55,-107.32],[39.06,-108.56],[38.57,-109.55],[38.19,-109.89],[37.45,-110.80],[36.93,-111.49],[36.10,-112.11],[36.22,-113.06],[35.98,-114.74],[35.16,-114.57],[34.47,-114.35],[33.61,-114.59],[32.72,-114.62],[31.85,-114.80]]
+      },
+      {
+        id: 'columbia', name: 'Columbia River', aliases: ['Columbia'],
+        tier: 1, lengthMi: 1243, states: 'WA, OR (plus BC, Canada)',
+        basin: 'Columbia / PNW', source: 'Columbia Lake, BC (2,690 ft)', mouth: 'Pacific Ocean at Astoria, OR (0 ft)', elevDrop: '2,690 ft drop',
+        flowsInto: null, tributaries: ['Snake River', 'Willamette River', 'Yakima River', 'Deschutes River', 'Spokane River', 'Clark Fork'],
+        regions: ['all', 'west'],
+        topoNote: 'Largest Pacific-draining river in North America by volume. Loops around Washington’s basalt Columbia Plateau before slicing straight through the Cascade Range at the dramatic Columbia River Gorge.',
+        coords: [[49.00,-117.63],[48.00,-118.98],[47.42,-120.30],[46.65,-119.90],[46.23,-119.04],[45.92,-119.35],[45.65,-121.18],[45.61,-122.67],[46.19,-123.83],[46.25,-124.06]]
+      },
+      {
+        id: 'snake', name: 'Snake River', aliases: ['Snake'],
+        tier: 1, lengthMi: 1078, states: 'WY, ID, OR, WA',
+        basin: 'Columbia / PNW', source: 'Yellowstone Plateau, WY (8,900 ft)', mouth: 'Columbia River at Pasco, WA (340 ft)', elevDrop: '8,560 ft drop',
+        flowsInto: 'Columbia River', tributaries: ['Salmon River', 'Clearwater River', 'Boise River', 'Owyhee River'],
+        regions: ['all', 'west'],
+        topoNote: 'Traces the iconic sweeping volcanic crescent of the Snake River Plain past the Tetons and Twin Falls, then turns sharply north to carve Hells Canyon—the deepest river gorge in North America.',
+        coords: [[44.13,-110.22],[43.65,-110.72],[43.20,-111.04],[43.49,-112.04],[42.59,-114.46],[43.35,-116.56],[44.24,-116.97],[45.55,-116.52],[46.42,-117.04],[46.55,-118.22],[46.22,-119.02]]
+      },
+      {
+        id: 'platte', name: 'Platte River', aliases: ['Platte', 'North Platte River', 'South Platte River'],
+        tier: 1, lengthMi: 990, states: 'CO, WY, NE',
+        basin: 'Mississippi Basin', source: 'North Park, CO (via North Platte, 8,200 ft)', mouth: 'Missouri River near Omaha, NE (950 ft)', elevDrop: '7,250 ft drop',
+        flowsInto: 'Missouri River', tributaries: ['Loup River', 'Laramie River'],
+        regions: ['all', 'mississippi'],
+        topoNote: 'The classic braided river of the Oregon Trail. Loops north around Wyoming’s Laramie Range before flowing wide, shallow, and straight across the length of Nebraska into the Missouri.',
+        coords: [[40.95,-106.35],[42.10,-106.85],[42.85,-106.32],[42.06,-104.18],[41.13,-100.76],[40.69,-99.08],[41.43,-97.36],[41.05,-95.88]]
+      },
+      {
+        id: 'tennessee', name: 'Tennessee River', aliases: ['Tennessee'],
+        tier: 1, lengthMi: 652, states: 'TN, AL, MS, KY',
+        basin: 'Mississippi Basin', source: 'Knoxville, TN (815 ft)', mouth: 'Ohio River at Paducah, KY (302 ft)', elevDrop: '513 ft drop',
+        flowsInto: 'Ohio River', tributaries: ['Clinch River', 'French Broad River'],
+        regions: ['all', 'mississippi', 'east'],
+        topoNote: 'Famous for its massive U-turn: flows southwest down the Great Appalachian Valley through Chattanooga into northern Alabama, then swings sharply north right back across Tennessee and Kentucky to the Ohio.',
+        coords: [[35.96,-83.90],[35.05,-85.31],[34.45,-86.30],[34.62,-86.98],[34.80,-87.67],[35.05,-88.24],[35.95,-87.98],[36.75,-88.12],[37.09,-88.59]]
+      },
+      {
+        id: 'yellowstone', name: 'Yellowstone River', aliases: ['Yellowstone'],
+        tier: 1, lengthMi: 692, states: 'WY, MT, ND',
+        basin: 'Mississippi Basin', source: 'Absaroka Range, WY (10,200 ft)', mouth: 'Missouri River, ND (1,860 ft)', elevDrop: '8,340 ft drop',
+        flowsInto: 'Missouri River', tributaries: ['Bighorn River', 'Powder River', 'Tongue River'],
+        regions: ['all', 'mississippi', 'west'],
+        topoNote: 'Longest undammed river in the lower 48. Feeds Yellowstone Lake, plunges over the Grand Canyon of the Yellowstone, exits north into Paradise Valley, and angles northeast across Montana’s badlands.',
+        coords: [[43.99,-109.90],[44.56,-110.40],[45.03,-110.70],[45.66,-110.56],[45.78,-108.50],[46.27,-106.68],[46.41,-105.84],[47.11,-104.71],[47.98,-103.98]]
+      },
+      {
+        id: 'green', name: 'Green River', aliases: ['Green'],
+        tier: 1, lengthMi: 730, states: 'WY, CO, UT',
+        basin: 'Colorado Basin', source: 'Wind River Range, WY (11,500 ft)', mouth: 'Colorado River, Canyonlands UT (3,875 ft)', elevDrop: '7,625 ft drop',
+        flowsInto: 'Colorado River', tributaries: ['Yampa River', 'White River (UT)', 'Duchesne River', 'San Rafael River'],
+        regions: ['all', 'west'],
+        topoNote: 'Chief tributary of the Colorado—actually longer than the upper Colorado where they meet. Slices straight through the red quartzite Uinta Mountains at Flaming Gorge and Lodore Canyon before winding through Canyonlands.',
+        coords: [[43.16,-109.68],[42.40,-110.10],[41.52,-109.47],[40.91,-109.42],[40.53,-108.99],[40.45,-109.30],[39.80,-109.85],[38.99,-110.16],[38.19,-109.89]]
+      },
+      {
+        id: 'pecos', name: 'Pecos River', aliases: ['Pecos'],
+        tier: 1, lengthMi: 926, states: 'NM, TX',
+        basin: 'Gulf / Rio Grande', source: 'Sangre de Cristo Mountains, NM (12,000 ft)', mouth: 'Rio Grande near Langtry, TX (1,120 ft)', elevDrop: '10,880 ft drop',
+        flowsInto: 'Rio Grande', tributaries: [],
+        regions: ['all', 'gulf', 'west'],
+        topoNote: 'Parallels the Rio Grande along the dry eastern edge of New Mexico and West Texas—historically the cultural dividing line of the Wild West ("West of the Pecos")—before cutting a deep limestone canyon to Amistad.',
+        coords: [[35.95,-105.55],[34.94,-104.68],[33.39,-104.38],[32.42,-104.22],[31.42,-103.49],[30.70,-101.85],[29.70,-101.36]]
+      },
+      {
+        id: 'brazos', name: 'Brazos River', aliases: ['Brazos'],
+        tier: 1, lengthMi: 840, states: 'TX',
+        basin: 'Gulf / Rio Grande', source: 'Stonewall County, TX (1,650 ft)', mouth: 'Gulf of Mexico at Freeport, TX (0 ft)', elevDrop: '1,650 ft drop',
+        flowsInto: null, tributaries: ['Navasota River'],
+        regions: ['all', 'gulf'],
+        topoNote: 'Longest river wholly within Texas. Winds southeast off the Caprock Escarpment past Possum Kingdom, Waco, and College Station to empty directly into the Gulf of Mexico.',
+        coords: [[33.25,-100.05],[32.87,-98.42],[32.44,-97.78],[31.55,-97.13],[30.60,-96.45],[29.60,-95.75],[28.88,-95.38]]
+      },
+      {
+        id: 'colorado-tx', name: 'Colorado River (TX)', aliases: ['Colorado (TX)', 'Texas Colorado'],
+        tier: 1, lengthMi: 862, states: 'TX',
+        basin: 'Gulf / Rio Grande', source: 'Llano Estacado, TX (3,000 ft)', mouth: 'Matagorda Bay, TX (0 ft)', elevDrop: '3,000 ft drop',
+        flowsInto: null, tributaries: ['Llano River', 'Concho River'],
+        regions: ['all', 'gulf'],
+        topoNote: 'Completely separate from the Grand Canyon’s Colorado. Drops off the High Plains through the granite Highland Lakes chain and cuts right through downtown Austin on its way to Matagorda Bay.',
+        coords: [[32.65,-101.50],[31.70,-99.95],[31.22,-98.58],[30.65,-98.35],[30.26,-97.74],[29.70,-96.55],[28.60,-95.98]]
+      },
+      {
+        id: 'canadian', name: 'Canadian River', aliases: ['Canadian'],
+        tier: 1, lengthMi: 906, states: 'CO, NM, TX, OK',
+        basin: 'Mississippi Basin', source: 'Sangre de Cristo Mountains, CO (9,600 ft)', mouth: 'Arkansas River, OK (480 ft)', elevDrop: '9,120 ft drop',
+        flowsInto: 'Arkansas River', tributaries: ['North Canadian River'],
+        regions: ['all', 'mississippi'],
+        topoNote: 'Longest tributary of the Arkansas. Carves a dramatic 1,000-foot canyon straight across the flat Texas Panhandle north of Amarillo before meandering across central Oklahoma.',
+        coords: [[37.02,-105.05],[36.05,-104.45],[35.38,-103.40],[35.50,-101.80],[35.95,-100.00],[35.30,-98.40],[34.95,-97.10],[35.45,-95.05]]
+      },
+      {
+        id: 'sacramento', name: 'Sacramento River', aliases: ['Sacramento'],
+        tier: 1, lengthMi: 400, states: 'CA',
+        basin: 'Great Basin / California', source: 'Mount Shasta / Klamath Mtns, CA (3,800 ft)', mouth: 'Suisun / San Francisco Bay, CA (0 ft)', elevDrop: '3,800 ft drop',
+        flowsInto: null, tributaries: ['Feather River', 'American River', 'Pit River'],
+        regions: ['all', 'west'],
+        topoNote: 'California’s largest river by volume. Drains the snowy flanks of Mount Shasta and the northern Sierra Nevada straight south down the flat Sacramento Valley to meet the San Joaquin in the Delta.',
+        coords: [[41.28,-122.35],[40.59,-122.38],[40.18,-122.23],[39.52,-121.99],[38.58,-121.50],[38.06,-121.85]]
+      },
+      {
+        id: 'san-joaquin', name: 'San Joaquin River', aliases: ['San Joaquin'],
+        tier: 1, lengthMi: 366, states: 'CA',
+        basin: 'Great Basin / California', source: 'High Sierra (Ansel Adams Wilderness), CA (10,000 ft)', mouth: 'Sacramento–San Joaquin Delta, CA (0 ft)', elevDrop: '10,000 ft drop',
+        flowsInto: null, tributaries: ['Merced River', 'Tuolumne River', 'Stanislaus River', 'Mokelumne River'],
+        regions: ['all', 'west'],
+        topoNote: 'Drops off the western slope of the High Sierra near Mammoth, swings sharply northwest down the agricultural Central Valley trough, and converges with the Sacramento before exiting the Golden Gate.',
+        coords: [[37.65,-119.15],[37.00,-119.70],[36.85,-120.25],[37.35,-120.95],[37.95,-121.35],[38.06,-121.84]]
+      },
+      {
+        id: 'kern', name: 'Kern River', aliases: ['Kern', 'North Fork Kern River', 'South Fork Kern River'],
+        tier: 2, lengthMi: 165, states: 'CA',
+        basin: 'Great Basin / California', source: 'Near Mount Whitney, High Sierra, CA (12,500 ft)', mouth: 'Tulare Lake Basin / Bakersfield, CA (380 ft)', elevDrop: '12,120 ft drop',
+        flowsInto: null, tributaries: ['South Fork Kern River'],
+        regions: ['west'],
+        topoNote: 'The only major Sierra Nevada river flowing almost due south—guided by the straight Kern Canyon Fault line off Mount Whitney’s west flank—before roaring through Kern River Canyon out onto Bakersfield’s alluvial fan.',
+        coords: [[36.66,-118.42],[36.25,-118.42],[35.75,-118.43],[35.64,-118.48],[35.55,-118.58],[35.43,-118.78],[35.38,-119.02],[35.25,-119.25]]
+      },
+      {
+        id: 'los-angeles', name: 'Los Angeles River', aliases: ['Los Angeles'],
+        tier: 2, lengthMi: 51, states: 'CA',
+        basin: 'Great Basin / California', source: 'Canoga Park, San Fernando Valley, CA (795 ft)', mouth: 'San Pedro Bay at Long Beach, CA (0 ft)', elevDrop: '795 ft drop',
+        flowsInto: null, tributaries: ['Tujunga Wash', 'Rio Hondo'],
+        regions: ['west'],
+        topoNote: 'Runs east along the base of the Santa Monica Mountains through the San Fernando Valley, bends south around Griffith Park through the Glendale Narrows, and runs 20+ miles in its iconic concrete flood channel to Long Beach.',
+        coords: [[34.20,-118.60],[34.18,-118.48],[34.15,-118.35],[34.14,-118.27],[34.08,-118.23],[34.03,-118.22],[33.93,-118.18],[33.83,-118.20],[33.75,-118.20]]
+      },
+      {
+        id: 'provo', name: 'Provo River', aliases: ['Provo'],
+        tier: 2, lengthMi: 70, states: 'UT',
+        basin: 'Great Basin / California', source: 'Trial Lake, Uinta Mountains, UT (9,830 ft)', mouth: 'Utah Lake, UT (4,489 ft)', elevDrop: '5,341 ft drop',
+        flowsInto: null, tributaries: [],
+        regions: ['west'],
+        topoNote: 'Born high in the western Uintas, winds through Heber Valley and Deer Creek Reservoir, slices straight through the Wasatch Front via Provo Canyon beneath Mount Timpanogos, and feeds Utah Lake.',
+        coords: [[40.68,-110.95],[40.60,-111.27],[40.53,-111.41],[40.40,-111.53],[40.32,-111.61],[40.25,-111.66],[40.24,-111.74]]
+      },
+      {
+        id: 'humboldt', name: 'Humboldt River', aliases: ['Humboldt'],
+        tier: 2, lengthMi: 330, states: 'NV',
+        basin: 'Great Basin / California', source: 'East Humboldt Range near Wells, NV (5,630 ft)', mouth: 'Humboldt Sink, NV (3,900 ft)', elevDrop: '1,730 ft drop',
+        flowsInto: null, tributaries: ['Reese River'],
+        regions: ['west'],
+        topoNote: 'The classic endorheic river of the Great Basin—never reaches any ocean. Flows west-southwest across northern Nevada (providing the I-80 and California Trail corridor) before evaporating in the desert Humboldt Sink.',
+        coords: [[41.11,-114.96],[40.83,-115.76],[40.66,-116.94],[40.97,-117.74],[40.18,-118.47],[39.96,-118.61]]
+      },
+      {
+        id: 'gila', name: 'Gila River', aliases: ['Gila'],
+        tier: 1, lengthMi: 649, states: 'NM, AZ',
+        basin: 'Colorado Basin', source: 'Mogollon Mountains, NM (8,200 ft)', mouth: 'Colorado River at Yuma, AZ (120 ft)', elevDrop: '8,080 ft drop',
+        flowsInto: 'Colorado River', tributaries: ['Salt River', 'Verde River', 'Santa Cruz River'],
+        regions: ['all', 'west'],
+        topoNote: 'Drains the rugged Mogollon Rim of New Mexico and cuts across southern Arizona’s Sonoran Desert just south of Phoenix before meeting the Colorado at Yuma.',
+        coords: [[33.25,-108.20],[32.85,-109.10],[33.05,-110.20],[33.15,-111.50],[33.37,-112.30],[32.95,-113.00],[32.72,-114.55]]
+      },
+      {
+        id: 'salmon', name: 'Salmon River', aliases: ['Salmon'],
+        tier: 2, lengthMi: 425, states: 'ID',
+        basin: 'Columbia / PNW', source: 'Sawtooth Range, ID (9,200 ft)', mouth: 'Snake River, ID (905 ft)', elevDrop: '8,295 ft drop',
+        flowsInto: 'Snake River', tributaries: ['Middle Fork Salmon River'],
+        regions: ['west'],
+        topoNote: 'Known as the "River of No Return." Carves a wild, roadless horseshoe around the Frank Church Wilderness of central Idaho, dropping over 8,000 feet through granite canyons into the Snake.',
+        coords: [[43.88,-114.78],[44.50,-114.23],[45.18,-113.89],[45.40,-114.85],[45.42,-116.31],[45.86,-116.79]]
+      },
+      {
+        id: 'hudson', name: 'Hudson River', aliases: ['Hudson'],
+        tier: 1, lengthMi: 315, states: 'NY, NJ',
+        basin: 'Atlantic Slope', source: 'Lake Tear of the Clouds, Adirondacks, NY (4,322 ft)', mouth: 'New York Harbor (0 ft)', elevDrop: '4,322 ft drop',
+        flowsInto: null, tributaries: ['Mohawk River'],
+        regions: ['all', 'east'],
+        topoNote: 'Drops off Mount Marcy in the Adirondacks and runs nearly due south down a glacially scoured fjord valley—its lower 150 miles from Troy to Manhattan are actually a tidal estuary.',
+        coords: [[44.10,-73.93],[43.31,-73.64],[42.65,-73.75],[41.70,-73.93],[41.29,-73.95],[40.70,-74.02]]
+      },
+      {
+        id: 'susquehanna', name: 'Susquehanna River', aliases: ['Susquehanna'],
+        tier: 1, lengthMi: 444, states: 'NY, PA, MD',
+        basin: 'Atlantic Slope', source: 'Otsego Lake, NY (1,193 ft)', mouth: 'Chesapeake Bay, MD (0 ft)', elevDrop: '1,193 ft drop',
+        flowsInto: null, tributaries: ['West Branch Susquehanna', 'Juniata River'],
+        regions: ['all', 'east'],
+        topoNote: 'Longest river on the US East Coast and the ancient drowned valley that actually formed Chesapeake Bay. Slices cleanly across the folded Appalachian ridges of Pennsylvania via dramatic water gaps.',
+        coords: [[42.70,-74.92],[42.10,-75.91],[41.25,-75.88],[40.88,-76.80],[40.26,-76.88],[39.55,-76.08]]
+      },
+      {
+        id: 'potomac', name: 'Potomac River', aliases: ['Potomac'],
+        tier: 1, lengthMi: 405, states: 'WV, MD, VA, DC',
+        basin: 'Atlantic Slope', source: 'Fairfax Stone, WV (3,060 ft)', mouth: 'Chesapeake Bay (0 ft)', elevDrop: '3,060 ft drop',
+        flowsInto: null, tributaries: ['Shenandoah River'],
+        regions: ['all', 'east'],
+        topoNote: 'Cuts eastward through the Blue Ridge at Harpers Ferry (where the Shenandoah joins it), tumbles over Great Falls at the Atlantic Fall Line, and widens into a tidal estuary past Washington, D.C.',
+        coords: [[39.19,-79.48],[39.65,-78.76],[39.60,-77.82],[39.32,-77.73],[39.00,-77.25],[38.88,-77.04],[38.35,-77.00],[38.03,-76.33]]
+      },
+      {
+        id: 'shenandoah', name: 'Shenandoah River', aliases: ['Shenandoah'],
+        tier: 2, lengthMi: 150, states: 'VA, WV',
+        basin: 'Atlantic Slope', source: 'Front Royal / Augusta County, VA (1,200 ft)', mouth: 'Potomac River at Harpers Ferry, WV (265 ft)', elevDrop: '935 ft drop',
+        flowsInto: 'Potomac River', tributaries: [],
+        regions: ['east'],
+        topoNote: 'Flows northeast—opposite most Atlantic rivers—trapped lengthwise in the limestone floor of the Shenandoah Valley between the Blue Ridge and Massanutten Mountain until it escapes into the Potomac.',
+        coords: [[38.28,-78.80],[38.68,-78.52],[38.93,-78.20],[39.16,-77.88],[39.32,-77.73]]
+      },
+      {
+        id: 'delaware', name: 'Delaware River', aliases: ['Delaware'],
+        tier: 1, lengthMi: 330, states: 'NY, PA, NJ, DE',
+        basin: 'Atlantic Slope', source: 'Catskill Mountains, NY (1,886 ft)', mouth: 'Delaware Bay (0 ft)', elevDrop: '1,886 ft drop',
+        flowsInto: null, tributaries: ['Lehigh River', 'Schuylkill River'],
+        regions: ['all', 'east'],
+        topoNote: 'Longest undammed river east of the Mississippi. Forms the entire Pennsylvania–New Jersey border, slicing through the famous Delaware Water Gap before widening past Philadelphia.',
+        coords: [[42.20,-75.15],[41.37,-74.70],[40.97,-75.14],[40.22,-74.77],[39.95,-75.14],[39.45,-75.56]]
+      },
+      {
+        id: 'connecticut', name: 'Connecticut River', aliases: ['Connecticut'],
+        tier: 1, lengthMi: 406, states: 'NH, VT, MA, CT',
+        basin: 'Atlantic Slope', source: 'Fourth Connecticut Lake, NH (2,670 ft)', mouth: 'Long Island Sound, CT (0 ft)', elevDrop: '2,670 ft drop',
+        flowsInto: null, tributaries: [],
+        regions: ['all', 'east'],
+        topoNote: 'New England’s longest river. Traces the entire Vermont–New Hampshire border south between the Green and White Mountains before bisecting Massachusetts and Connecticut.',
+        coords: [[45.22,-71.22],[44.32,-72.03],[43.65,-72.32],[42.73,-72.52],[42.10,-72.59],[41.76,-72.66],[41.28,-72.34]]
+      },
+      {
+        id: 'james-va', name: 'James River', aliases: ['James'],
+        tier: 2, lengthMi: 348, states: 'VA',
+        basin: 'Atlantic Slope', source: 'Allegheny Mountains, VA (1,000 ft)', mouth: 'Hampton Roads / Chesapeake Bay, VA (0 ft)', elevDrop: '1,000 ft drop',
+        flowsInto: null, tributaries: ['Appomattox River'],
+        regions: ['east'],
+        topoNote: 'Crosses Virginia from the Allegheny Mountains through the Blue Ridge, plunges down urban Class IV rapids right through Richmond at the Fall Line, and flows past historic Jamestown.',
+        coords: [[37.78,-79.77],[37.41,-79.14],[37.70,-78.25],[37.53,-77.44],[37.21,-76.78],[36.98,-76.43]]
+      },
+      {
+        id: 'savannah', name: 'Savannah River', aliases: ['Savannah'],
+        tier: 1, lengthMi: 301, states: 'GA, SC',
+        basin: 'Atlantic Slope', source: 'Lake Hartwell (Blue Ridge), GA/SC (660 ft)', mouth: 'Atlantic Ocean at Savannah, GA (0 ft)', elevDrop: '660 ft drop',
+        flowsInto: null, tributaries: [],
+        regions: ['all', 'east'],
+        topoNote: 'Forms almost the entire border between Georgia and South Carolina, descending from the Piedmont across the Fall Line at Augusta down through coastal cypress swamps to the Atlantic.',
+        coords: [[34.48,-82.84],[33.48,-81.97],[32.85,-81.45],[32.08,-81.09],[32.03,-80.85]]
+      },
+      {
+        id: 'satilla', name: 'Satilla River', aliases: ['Satilla'],
+        tier: 2, lengthMi: 235, states: 'GA',
+        basin: 'Atlantic Slope', source: 'Irwin County (Coastal Plain), GA (310 ft)', mouth: 'St. Andrew Sound / Atlantic Ocean, GA (0 ft)', elevDrop: '310 ft drop',
+        flowsInto: null, tributaries: ['Little Satilla River'],
+        regions: ['east'],
+        topoNote: 'Classic southeastern Georgia blackwater river—tea-colored from cypress and pine tannins. Loops around Waycross on the low Coastal Plain with broad white sandbars before reaching the Atlantic south of Brunswick.',
+        coords: [[31.61,-83.18],[31.38,-82.82],[31.22,-82.35],[31.20,-82.00],[31.02,-81.88],[30.96,-81.65],[30.98,-81.45]]
+      },
+      {
+        id: 'st-johns', name: 'St. Johns River', aliases: ['Saint Johns', 'St Johns'],
+        tier: 1, lengthMi: 310, states: 'FL',
+        basin: 'Atlantic Slope', source: 'Blue Cypress Marsh, FL (30 ft)', mouth: 'Atlantic Ocean at Jacksonville, FL (0 ft)', elevDrop: '30 ft drop',
+        flowsInto: null, tributaries: ['Ocklawaha River'],
+        regions: ['all', 'east'],
+        topoNote: 'Florida’s longest river and one of the laziest north-flowing rivers in the country—dropping barely 1 inch per mile across ancient coastal lagoons from east of Orlando straight north through Jacksonville.',
+        coords: [[27.72,-80.75],[28.35,-80.85],[28.82,-81.28],[29.35,-81.64],[29.65,-81.62],[30.32,-81.66],[30.40,-81.40]]
+      },
+      {
+        id: 'suwannee', name: 'Suwannee River', aliases: ['Suwannee'],
+        tier: 2, lengthMi: 246, states: 'GA, FL',
+        basin: 'Gulf / Rio Grande', source: 'Okefenokee Swamp, GA (115 ft)', mouth: 'Gulf of Mexico, FL (0 ft)', elevDrop: '115 ft drop',
+        flowsInto: null, tributaries: ['Santa Fe River', 'Withlacoochee River'],
+        regions: ['gulf', 'east'],
+        topoNote: 'Spills southwest out of Georgia’s Okefenokee Swamp and cuts across northern Florida’s karst limestone aquifer, fed by dozens of crystal-clear artesian springs on its way to the Gulf.',
+        coords: [[30.65,-82.42],[30.34,-82.76],[30.39,-83.17],[29.95,-82.93],[29.59,-82.94],[29.29,-83.16]]
+      },
+      {
+        id: 'apalachicola', name: 'Apalachicola River', aliases: ['Apalachicola', 'Chattahoochee River'],
+        tier: 2, lengthMi: 540, states: 'GA, AL, FL',
+        basin: 'Gulf / Rio Grande', source: 'Blue Ridge, GA (via Chattahoochee, 3,200 ft)', mouth: 'Apalachicola Bay, FL (0 ft)', elevDrop: '3,200 ft drop',
+        flowsInto: null, tributaries: ['Flint River'],
+        regions: ['gulf'],
+        topoNote: 'Formed at Lake Seminole where the Chattahoochee (flowing through Atlanta) meets the Flint, cutting south across the Florida Panhandle to produce one of the Gulf’s richest oyster bays.',
+        coords: [[34.73,-83.75],[33.80,-84.45],[32.46,-85.00],[30.71,-84.86],[30.20,-85.02],[29.72,-84.98]]
+      },
+      {
+        id: 'alabama', name: 'Alabama River', aliases: ['Alabama', 'Coosa River', 'Mobile River'],
+        tier: 1, lengthMi: 318, states: 'AL',
+        basin: 'Gulf / Rio Grande', source: 'Near Montgomery, AL (Coosa + Tallapoosa, 165 ft)', mouth: 'Mobile River / Mobile Bay, AL (0 ft)', elevDrop: '165 ft drop',
+        flowsInto: null, tributaries: ['Tombigbee River'],
+        regions: ['all', 'gulf'],
+        topoNote: 'Drains the southern tail of the Appalachians via the Coosa and Tallapoosa, curving through Montgomery and Selma before merging with the Tombigbee to form the Mobile–Tensaw Delta.',
+        coords: [[32.51,-86.26],[32.38,-86.31],[32.40,-87.02],[31.95,-87.45],[31.14,-87.94],[30.69,-88.03]]
+      },
+      {
+        id: 'sabine', name: 'Sabine River', aliases: ['Sabine'],
+        tier: 2, lengthMi: 510, states: 'TX, LA',
+        basin: 'Gulf / Rio Grande', source: 'Hunt County, TX (550 ft)', mouth: 'Sabine Lake / Gulf of Mexico (0 ft)', elevDrop: '550 ft drop',
+        flowsInto: null, tributaries: [],
+        regions: ['gulf'],
+        topoNote: 'Flows out of northeast Texas through piney woods and Toledo Bend Reservoir, forming the lower half of the Texas–Louisiana border down to the Gulf coast.',
+        coords: [[33.05,-96.15],[32.47,-94.75],[31.98,-94.00],[31.18,-93.56],[30.10,-93.72],[29.74,-93.85]]
+      },
+      {
+        id: 'trinity', name: 'Trinity River', aliases: ['Trinity'],
+        tier: 2, lengthMi: 710, states: 'TX',
+        basin: 'Gulf / Rio Grande', source: 'North Texas (1,000 ft)', mouth: 'Galveston Bay, TX (0 ft)', elevDrop: '1,000 ft drop',
+        flowsInto: null, tributaries: [],
+        regions: ['gulf'],
+        topoNote: 'Collects its forks across the Dallas–Fort Worth metroplex and meanders southeast through East Texas bottomland hardwoods and Lake Livingston straight into Trinity/Galveston Bay.',
+        coords: [[32.78,-96.81],[32.25,-96.18],[31.45,-95.70],[30.63,-95.01],[29.77,-94.70]]
+      },
+      {
+        id: 'wabash', name: 'Wabash River', aliases: ['Wabash'],
+        tier: 2, lengthMi: 503, states: 'OH, IN, IL',
+        basin: 'Mississippi Basin', source: 'Western Ohio (1,000 ft)', mouth: 'Ohio River, IL/IN (310 ft)', elevDrop: '690 ft drop',
+        flowsInto: 'Ohio River', tributaries: ['White River (IN)'],
+        regions: ['mississippi'],
+        topoNote: 'Indiana’s state river and the largest free-flowing northern tributary of the Ohio. Carves diagonally across Indiana’s glacial till plains before tracing the southern Illinois–Indiana border.',
+        coords: [[40.42,-84.66],[40.82,-85.82],[40.42,-86.89],[39.46,-87.42],[38.68,-87.53],[37.80,-88.03]]
+      },
+      {
+        id: 'illinois', name: 'Illinois River', aliases: ['Illinois'],
+        tier: 2, lengthMi: 273, states: 'IL',
+        basin: 'Mississippi Basin', source: 'Joliet/Channahon, IL (505 ft)', mouth: 'Mississippi River at Grafton, IL (420 ft)', elevDrop: '85 ft drop',
+        flowsInto: 'Mississippi River', tributaries: [],
+        regions: ['mississippi'],
+        topoNote: 'Links the Great Lakes shipping canal near Chicago southwest through Peoria to the Mississippi—flowing inside an oversized valley originally carved by catastrophic Ice Age glacial floods.',
+        coords: [[41.39,-88.26],[41.32,-89.10],[40.69,-89.59],[40.02,-90.44],[38.97,-90.46]]
+      },
+      {
+        id: 'cumberland', name: 'Cumberland River', aliases: ['Cumberland'],
+        tier: 2, lengthMi: 688, states: 'KY, TN',
+        basin: 'Mississippi Basin', source: 'Cumberland Plateau, KY (1,180 ft)', mouth: 'Ohio River at Smithland, KY (302 ft)', elevDrop: '878 ft drop',
+        flowsInto: 'Ohio River', tributaries: [],
+        regions: ['mississippi', 'east'],
+        topoNote: 'Traces a smaller twin crescent right inside the Tennessee River’s loop—curving down from eastern Kentucky through downtown Nashville before running nearly parallel to the Tennessee into the Ohio.',
+        coords: [[36.85,-83.32],[36.90,-84.90],[36.55,-85.65],[36.17,-86.78],[36.53,-87.36],[37.14,-88.41]]
+      },
+      {
+        id: 'white-ar', name: 'White River', aliases: ['White'],
+        tier: 2, lengthMi: 722, states: 'AR, MO',
+        basin: 'Mississippi Basin', source: 'Boston Mountains (Ozarks), AR (2,200 ft)', mouth: 'Mississippi River, AR (120 ft)', elevDrop: '2,080 ft drop',
+        flowsInto: 'Mississippi River', tributaries: ['Buffalo River'],
+        regions: ['mississippi'],
+        topoNote: 'Arcs north out of the Arkansas Ozarks into southern Missouri’s Table Rock and Bull Shoals canyons before turning southeast across the Arkansas Delta right above the Arkansas River’s mouth.',
+        coords: [[35.85,-93.80],[36.58,-93.31],[36.36,-92.57],[35.76,-91.64],[34.80,-91.45],[33.96,-91.08]]
+      },
+      {
+        id: 'allegheny', name: 'Allegheny River', aliases: ['Allegheny'],
+        tier: 2, lengthMi: 325, states: 'PA, NY',
+        basin: 'Mississippi Basin', source: 'Potter County, PA (2,250 ft)', mouth: 'Ohio River at Pittsburgh, PA (730 ft)', elevDrop: '1,520 ft drop',
+        flowsInto: 'Ohio River', tributaries: [],
+        regions: ['east', 'mississippi'],
+        topoNote: 'Loops briefly north into western New York before plunging southwest through the deep wooded valleys of the Allegheny Plateau to meet the Monongahela at Pittsburgh’s Point.',
+        coords: [[41.87,-77.87],[42.16,-78.72],[41.84,-79.15],[41.43,-79.70],[40.80,-79.53],[40.44,-80.01]]
+      },
+      {
+        id: 'roanoke', name: 'Roanoke River', aliases: ['Roanoke'],
+        tier: 2, lengthMi: 410, states: 'VA, NC',
+        basin: 'Atlantic Slope', source: 'Blue Ridge Mountains, VA (1,200 ft)', mouth: 'Albemarle Sound, NC (0 ft)', elevDrop: '1,200 ft drop',
+        flowsInto: null, tributaries: [],
+        regions: ['east'],
+        topoNote: 'Cuts east from Virginia’s Roanoke Valley across the rolling Piedmont and drops onto North Carolina’s coastal plain, emptying into Albemarle Sound.',
+        coords: [[37.27,-80.10],[37.10,-79.58],[36.58,-78.30],[36.46,-77.65],[35.89,-76.71]]
+      },
+      {
+        id: 'clark-fork', name: 'Clark Fork', aliases: ['Clark Fork River', 'Pend Oreille River'],
+        tier: 2, lengthMi: 310, states: 'MT, ID',
+        basin: 'Columbia / PNW', source: 'Butte, MT (5,500 ft)', mouth: 'Lake Pend Oreille / Columbia system, ID (2,062 ft)', elevDrop: '3,438 ft drop',
+        flowsInto: 'Columbia River', tributaries: ['Bitterroot River', 'Flathead River'],
+        regions: ['west'],
+        topoNote: 'Largest river by volume in Montana. Flows northwest along the Rocky Mountain trench past Missoula into Idaho’s glacial Lake Pend Oreille (continuing as the Pend Oreille into the Columbia).',
+        coords: [[46.00,-112.75],[46.66,-113.15],[46.87,-114.00],[47.34,-114.89],[47.77,-115.54],[48.18,-116.25]]
+      },
+      {
+        id: 'willamette', name: 'Willamette River', aliases: ['Willamette'],
+        tier: 2, lengthMi: 187, states: 'OR',
+        basin: 'Columbia / PNW', source: 'Eugene / Cascade Range, OR (430 ft)', mouth: 'Columbia River at Portland, OR (10 ft)', elevDrop: '420 ft drop',
+        flowsInto: 'Columbia River', tributaries: ['McKenzie River', 'Santiam River'],
+        regions: ['west'],
+        topoNote: 'Flows straight north down the lush alluvial Willamette Valley—wedged between the Oregon Coast Range and the volcanic Cascades—past Eugene, Salem, and right through downtown Portland.',
+        coords: [[44.05,-123.09],[44.56,-123.26],[44.94,-123.04],[45.35,-122.61],[45.52,-122.67],[45.65,-122.76]]
+      }
+    ];
+
+    // Regional Drill definitions
+    const DRILL_REGIONS = [
+      {
+        id: 'all',
+        name: 'All Major US Rivers',
+        desc: 'The 22 backbone rivers shaping America’s topography',
+        bounds: [[24.5, -125.0], [49.2, -67.0]],
+        riverIds: ['mississippi','missouri','ohio','arkansas','red-south','rio-grande','colorado','columbia','snake','platte','tennessee','yellowstone','green','pecos','brazos','sacramento','san-joaquin','hudson','susquehanna','potomac','delaware','connecticut']
+      },
+      {
+        id: 'mississippi',
+        name: 'Mississippi–Missouri System',
+        desc: 'Heartland trunk rivers and major plains/Appalachian feeders',
+        bounds: [[28.8, -112.5], [48.6, -79.5]],
+        riverIds: ['mississippi','missouri','ohio','arkansas','red-south','platte','tennessee','yellowstone','canadian','wabash','illinois','cumberland','white-ar','allegheny']
+      },
+      {
+        id: 'west',
+        name: 'Western & Mountain',
+        desc: 'Rockies, Sierra Nevada, Great Basin & Pacific Northwest',
+        bounds: [[31.2, -124.8], [49.2, -104.5]],
+        riverIds: ['colorado','columbia','snake','green','yellowstone','rio-grande','gila','sacramento','san-joaquin','kern','los-angeles','provo','humboldt','salmon','clark-fork','willamette']
+      },
+      {
+        id: 'gulf',
+        name: 'Texas & Gulf Coast',
+        desc: 'High Plains rivers, Texas basins, and Gulf coastal waterways',
+        bounds: [[25.5, -107.0], [36.0, -82.0]],
+        riverIds: ['rio-grande','pecos','brazos','colorado-tx','red-south','sabine','trinity','alabama','apalachicola','suwannee']
+      },
+      {
+        id: 'east',
+        name: 'East Coast & Appalachians',
+        desc: 'Atlantic Fall Line rivers, Piedmont ridges & coastal blackwater',
+        bounds: [[27.5, -88.5], [45.4, -70.5]],
+        riverIds: ['hudson','susquehanna','potomac','shenandoah','delaware','connecticut','james-va','savannah','satilla','st-johns','roanoke','tennessee','allegheny']
+      }
+    ];
+
+    // Continental Divide approximation (North -> South along Rockies)
+    const CONTINENTAL_DIVIDE = [
+      [49.00,-114.07],[48.45,-113.55],[47.55,-112.95],[46.45,-112.30],[45.75,-113.95],
+      [44.55,-111.50],[44.35,-110.75],[43.35,-109.65],[42.20,-108.15],[41.05,-107.40],
+      [40.35,-105.75],[39.35,-106.15],[38.30,-106.45],[37.65,-107.15],[36.95,-106.45],
+      [35.60,-108.25],[34.15,-108.10],[32.85,-108.25],[31.33,-108.85]
+    ];
+
+    const MOUNTAIN_RANGES = [
+      { name: 'ROCKY MOUNTAINS', lat: 43.2, lng: -109.2 },
+      { name: 'CASCADE RANGE', lat: 45.1, lng: -121.8 },
+      { name: 'SIERRA NEVADA', lat: 37.7, lng: -119.2 },
+      { name: 'WASATCH RANGE', lat: 40.5, lng: -111.5 },
+      { name: 'GREAT BASIN', lat: 39.6, lng: -116.8 },
+      { name: 'COLORADO PLATEAU', lat: 36.8, lng: -110.3 },
+      { name: 'APPALACHIAN MOUNTAINS', lat: 37.8, lng: -80.2 },
+      { name: 'BLUE RIDGE', lat: 35.9, lng: -82.3 },
+      { name: 'OZARK PLATEAU', lat: 36.7, lng: -92.7 },
+      { name: 'GREAT PLAINS', lat: 41.8, lng: -101.5 }
+    ];
+
+    // =========================================================================
+    // 2. STATE & STORAGE
+    // =========================================================================
+    const STORAGE_STUDIED = 'riveratlas_studied_v4';
+    const STORAGE_BESTS = 'riveratlas_bests_v4';
+
+    const state = {
+      basemap: 'esriTopo',
+      densityMode: 'auto', // auto | major | regional | usgs
+      labelsOn: true,
+      includeCreeks: false,
+      showTerrain: true,
+      watershedColors: false,
+      showStates: true,
+      selectedRiverId: null,
+      studied: new Set(JSON.parse(localStorage.getItem(STORAGE_STUDIED) || '[]')),
+      drillBests: JSON.parse(localStorage.getItem(STORAGE_BESTS) || '{}'),
+      neBaseLoaded: false,
+      neSuppLoaded: false,
+      usgsActive: false,
+      usgsLoading: false,
+      drill: {
+        active: false,
+        region: null,
+        queue: [],
+        index: 0,
+        firstTryHits: 0,
+        attemptsOnCurrent: 0,
+        streak: 0,
+        bestStreak: 0,
+        missedIds: new Set(),
+        completedIds: new Set(),
+        prevLabelsOn: true
+      }
+    };
+
+    // Master river store: id -> river object
+    const riversById = new Map();
+    // Name index (lowercase normalized) -> river id
+    const riverIdByName = new Map();
+    // USGS dynamic viewport cache: id -> river object
+    const usgsRiversById = new Map();
+    const usgsFetchedTiles = new Map();
+    let usgsAbortCtrl = null;
+    let usgsDebounceTimer = null;
+    let searchAbortCtrl = null;
+    let searchDebounceTimer = null;
+
+    function normName(n) {
+      return (n || '')
+        .toLowerCase()
+        .replace(/\briver\b/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function computeLineLengthMiles(segments) {
+      const R = 3958.8;
+      let total = 0;
+      for (const seg of segments) {
+        for (let i = 1; i < seg.length; i++) {
+          const [lat1, lon1] = seg[i - 1];
+          const [lat2, lon2] = seg[i];
+          const dLat = (lat2 - lat1) * Math.PI / 180;
+          const dLon = (lon2 - lon1) * Math.PI / 180;
+          const a = Math.sin(dLat / 2) ** 2 +
+            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+          total += 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+      }
+      return Math.round(total);
+    }
+
+    function computeBounds(segments) {
+      let minLat = 90, maxLat = -90, minLng = 180, maxLng = -180;
+      for (const seg of segments) {
+        for (const [lat, lng] of seg) {
+          if (lat < minLat) minLat = lat;
+          if (lat > maxLat) maxLat = lat;
+          if (lng < minLng) minLng = lng;
+          if (lng > maxLng) maxLng = lng;
+        }
+      }
+      return L.latLngBounds([[minLat, minLng], [maxLat, maxLng]]);
+    }
+
+    // Seed curated rivers immediately for instant zero-latency render
+    for (const r of CURATED_RIVERS) {
+      const obj = {
+        ...r,
+        segments: [r.coords],
+        curated: true,
+        sourceType: 'curated',
+        bounds: computeBounds([r.coords])
+      };
+      riversById.set(r.id, obj);
+      riverIdByName.set(normName(r.name), r.id);
+      if (r.aliases) {
+        for (const a of r.aliases) riverIdByName.set(normName(a), r.id);
+      }
+    }
+
+    // =========================================================================
+    // 3. INITIALIZE LEAFLET MAP & LAYERS
+    // =========================================================================
+    const map = L.map('map', {
+      center: [39.5, -98.35],
+      zoom: 5,
+      minZoom: 3,
+      maxZoom: 14,
+      zoomControl: false,
+      preferCanvas: false,
+      tapTolerance: 18
+    });
+
+    // Custom panes so highlights, terrain, and pins stack cleanly
+    map.createPane('statesPane').style.zIndex = 350;
+    map.createPane('terrainPane').style.zIndex = 380;
+    map.createPane('riversPane').style.zIndex = 420;
+    map.createPane('highlightPane').style.zIndex = 480;
+    map.createPane('labelsPane').style.zIndex = 550;
+    map.createPane('pinsPane').style.zIndex = 600;
+
+    const BASEMAPS = {
+      esriTopo: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Esri, USGS, NOAA', maxZoom: 18
+      }),
+      hillshade: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Esri Shaded Relief', maxZoom: 13
+      }),
+      usgsTopo: L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'USGS National Map', maxZoom: 16
+      }),
+      openTopo: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+        attribution: 'OpenTopoMap (CC-BY-SA)', maxZoom: 16
+      }),
+      satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Esri World Imagery', maxZoom: 18
+      })
+    };
+
+    let activeBasemapLayer = BASEMAPS.esriTopo.addTo(map);
+
+    // Layer Groups
+    const statesLayerGroup = L.layerGroup().addTo(map);
+    const terrainLayerGroup = L.layerGroup().addTo(map);
+    const riversLayerGroup = L.layerGroup().addTo(map);
+    const highlightLayerGroup = L.layerGroup().addTo(map);
+    const labelsLayerGroup = L.layerGroup().addTo(map);
+    const pinsLayerGroup = L.layerGroup().addTo(map);
+
+    // =========================================================================
+    // 4. CONTINENTAL DIVIDE, MOUNTAIN RANGES & US STATE BORDERS
+    // =========================================================================
+    function buildTerrainOverlay() {
+      terrainLayerGroup.clearLayers();
+      // Continental Divide dashed crimson line
+      L.polyline(CONTINENTAL_DIVIDE, {
+        pane: 'terrainPane',
+        color: '#dc2626',
+        weight: 2.2,
+        opacity: 0.72,
+        dashArray: '7, 6',
+        interactive: false
+      }).addTo(terrainLayerGroup);
+
+      // Divide badge
+      L.marker([42.1, -108.1], {
+        pane: 'terrainPane',
+        interactive: false,
+        icon: L.divIcon({
+          className: '',
+          html: '<div class="divide-label">Continental Divide</div>',
+          iconSize: [0, 0]
+        })
+      }).addTo(terrainLayerGroup);
+
+      // Mountain range cartographic labels
+      for (const m of MOUNTAIN_RANGES) {
+        L.marker([m.lat, m.lng], {
+          pane: 'terrainPane',
+          interactive: false,
+          icon: L.divIcon({
+            className: '',
+            html: `<div class="terrain-label">${m.name}</div>`,
+            iconSize: [0, 0]
+          })
+        }).addTo(terrainLayerGroup);
+      }
+    }
+    buildTerrainOverlay();
+
+    // Lightweight US state borders GeoJSON
+    async function loadStateBorders() {
+      const urls = [
+        'https://raw.githubusercontent.com/PublicaMundi/MappingAPI/master/data/geojson/us-states.json',
+        'https://cdn.jsdelivr.net/gh/PublicaMundi/MappingAPI@master/data/geojson/us-states.json'
+      ];
+      for (const u of urls) {
+        try {
+          const res = await fetch(u);
+          if (!res.ok) continue;
+          const gj = await res.json();
+          L.geoJSON(gj, {
+            pane: 'statesPane',
+            interactive: false,
+            style: {
+              color: '#475569',
+              weight: 1,
+              opacity: 0.48,
+              fillOpacity: 0,
+              dashArray: '3, 3'
+            }
+          }).addTo(statesLayerGroup);
+          return;
+        } catch (_) {}
+      }
+    }
+    loadStateBorders();
+
+    // =========================================================================
+    // 5. NATURAL EARTH 1:10M + NORTH AMERICA 4x SUPPLEMENT LOADER
+    // =========================================================================
+    function extractSegmentsFromGeoJSON(geom) {
+      const segs = [];
+      if (!geom) return segs;
+      if (geom.type === 'LineString') {
+        segs.push(geom.coordinates.map(([lng, lat]) => [lat, lng]));
+      } else if (geom.type === 'MultiLineString') {
+        for (const line of geom.coordinates) {
+          segs.push(line.map(([lng, lat]) => [lat, lng]));
+        }
+      }
+      return segs;
+    }
+
+    function isInUSBox(segs) {
+      for (const seg of segs) {
+        for (const [lat, lng] of seg) {
+          // CONUS
+          if (lat >= 24.3 && lat <= 49.5 && lng >= -125.0 && lng <= -66.5) return true;
+          // Alaska
+          if (lat >= 54.0 && lat <= 71.5 && lng >= -168.0 && lng <= -130.0) return true;
+        }
+      }
+      return false;
+    }
+
+    function inferBasinFromCoords(lat, lng) {
+      if (lng < -118.5 && lat > 41.5) return 'Columbia / PNW';
+      if (lng < -114.0 && lat <= 41.5) return 'Great Basin / California';
+      if (lng >= -114.0 && lng < -107.0 && lat < 42.5) return 'Colorado Basin';
+      if (lng >= -107.0 && lng < -93.0 && lat < 33.5) return 'Gulf / Rio Grande';
+      if (lng > -84.0 && lat > 31.0 && lat < 46.0 && lng > -80.5) return 'Atlantic Slope';
+      if (lng > -84.5 && lat <= 31.0) return 'Atlantic Slope';
+      return 'Mississippi Basin';
+    }
+
+    async function loadNaturalEarthDataset(urls, isSupplement) {
+      for (const url of urls) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const gj = await res.json();
+          const grouped = new Map();
+
+          for (const feat of (gj.features || [])) {
+            const p = feat.properties || {};
+            const rawName = (p.name || p.name_en || '').trim();
+            if (!rawName || p.featurecla === 'Lake Centerline') continue;
+            const segs = extractSegmentsFromGeoJSON(feat.geometry);
+            if (!segs.length || !isInUSBox(segs)) continue;
+
+            const nKey = normName(rawName);
+            if (!nKey) continue;
+
+            if (!grouped.has(nKey)) {
+              grouped.set(nKey, {
+                name: rawName,
+                scalerank: Number(p.scalerank || (isSupplement ? 10 : 6)),
+                segments: []
+              });
+            }
+            const g = grouped.get(nKey);
+            g.segments.push(...segs);
+            if (p.scalerank && Number(p.scalerank) < g.scalerank) {
+              g.scalerank = Number(p.scalerank);
+            }
+          }
+
+          for (const [nKey, item] of grouped.entries()) {
+            // Avoid merging Texas Colorado into Grand Canyon Colorado
+            const b = computeBounds(item.segments);
+            const center = b.getCenter();
+            let targetId = riverIdByName.get(nKey);
+
+            if (nKey === 'colorado' && center.lng > -103.5) {
+              targetId = 'colorado-tx';
+            } else if (nKey === 'red' && center.lat > 44.0) {
+              targetId = null; // Red River of the North -> separate river
+            } else if (nKey === 'james' && center.lng < -92.0) {
+              targetId = null; // James River (Dakotas) -> separate
+            } else if (nKey === 'white' && center.lng < -100.0) {
+              targetId = null; // White River (SD/UT)
+            }
+
+            if (targetId && riversById.has(targetId)) {
+              const existing = riversById.get(targetId);
+              // Upgrade curated polyline with high-res Natural Earth geometry (preserve curated source/mouth endpoints)
+              if (!isSupplement || !existing.neUpgraded) {
+                existing.segments = item.segments;
+                existing.bounds = b;
+                existing.neUpgraded = true;
+              }
+            } else {
+              const newId = `ne-${nKey.replace(/\s+/g, '-')}-${Math.round(center.lat)}${Math.round(Math.abs(center.lng))}`;
+              if (!riversById.has(newId)) {
+                const displayName = /river|fork|creek|bayou/i.test(item.name) ? item.name : `${item.name} River`;
+                const len = computeLineLengthMiles(item.segments);
+                const tier = (!isSupplement && item.scalerank <= 5) ? 1 : (isSupplement ? 3 : 2);
+                const riverObj = {
+                  id: newId,
+                  name: displayName,
+                  tier,
+                  scalerank: item.scalerank,
+                  lengthMi: len,
+                  states: '',
+                  basin: inferBasinFromCoords(center.lat, center.lng),
+                  source: 'See green S marker on map',
+                  mouth: 'See blue M marker on map',
+                  elevDrop: '',
+                  flowsInto: null,
+                  tributaries: [],
+                  topoNote: `Regional waterway from the Natural Earth North America hydrography atlas (~${len.toLocaleString()} mi mapped). Tap Fit Full Route to inspect its valley and terrain corridor.`,
+                  segments: item.segments,
+                  bounds: b,
+                  curated: false,
+                  sourceType: isSupplement ? 'ne-supp' : 'ne-base'
+                };
+                riversById.set(newId, riverObj);
+                if (!riverIdByName.has(nKey)) riverIdByName.set(nKey, newId);
+              }
+            }
+          }
+
+          if (isSupplement) state.neSuppLoaded = true;
+          else state.neBaseLoaded = true;
+          renderMap();
+          return;
+        } catch (_) {}
+      }
+    }
+
+    // Load base Natural Earth first, then North America 4x supplement quietly in background
+    loadNaturalEarthDataset([
+      'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_10m_rivers_lake_centerlines.geojson',
+      'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_lake_centerlines.geojson'
+    ], false).then(() => {
+      loadNaturalEarthDataset([
+        'https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_10m_rivers_north_america.geojson',
+        'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_north_america.geojson'
+      ], true);
+    });
+
+    // =========================================================================
+    // 6. LIVE NATIONWIDE USGS / NATIONAL ATLAS 1:1,000,000 ENGINE
+    // =========================================================================
+    const USGS_PRIMARY_URL = 'https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Rivers_and_Streams/FeatureServer/0/query';
+    const USGS_FALLBACK_URL = 'https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/4/query';
+
+    function isRiverLikeName(name) {
+      return /\b(river|fork|bayou|branch|rio|río|kill|run|canal)\b/i.test(name);
+    }
+
+    function shouldUseUSGS() {
+      if (state.drill.active) return false;
+      if (state.densityMode === 'major' || state.densityMode === 'regional') return false;
+      if (state.densityMode === 'usgs') return map.getZoom() >= 5;
+      return map.getZoom() >= 7; // Auto hybrid threshold
+    }
+
+    function setTierPill(text, loading = false, dotColor = 'bg-sky-400') {
+      document.getElementById('zoomTierText').textContent = text;
+      const spinner = document.getElementById('tierSpinner');
+      const dot = document.getElementById('tierDot');
+      if (loading) {
+        spinner.classList.remove('hidden');
+        dot.classList.add('hidden');
+      } else {
+        spinner.classList.add('hidden');
+        dot.classList.remove('hidden');
+        dot.className = `w-2 h-2 rounded-full shrink-0 ${dotColor}`;
+      }
+    }
+
+    async function fetchUSGSForViewport() {
+      if (!shouldUseUSGS()) {
+        state.usgsActive = false;
+        updateStatusPill();
+        return;
+      }
+
+      const b = map.getBounds();
+      const south = Math.max(24.0, b.getSouth() - 0.15);
+      const north = Math.min(71.5, b.getNorth() + 0.15);
+      const west = Math.max(-169.0, b.getWest() - 0.15);
+      const east = Math.min(-66.0, b.getEast() + 0.15);
+
+      const cacheKey = `${Math.floor(south*2)},${Math.floor(west*2)},${Math.ceil(north*2)},${Math.ceil(east*2)}`;
+      if (usgsFetchedTiles.has(cacheKey)) {
+        state.usgsActive = true;
+        renderMap();
+        return;
+      }
+
+      if (usgsAbortCtrl) usgsAbortCtrl.abort();
+      usgsAbortCtrl = new AbortController();
+      state.usgsLoading = true;
+      setTierPill('Loading USGS 1:1M rivers...', true);
+
+      const params = new URLSearchParams({
+        where: "Name IS NOT NULL AND Name <> ''",
+        geometry: `${west.toFixed(4)},${south.toFixed(4)},${east.toFixed(4)},${north.toFixed(4)}`,
+        geometryType: 'esriGeometryEnvelope',
+        inSR: '4326',
+        spatialRel: 'esriSpatialRelIntersects',
+        outFields: '*',
+        outSR: '4326',
+        returnGeometry: 'true',
+        resultRecordCount: '1800',
+        f: 'geojson'
+      });
+
+      let gj = null;
+      try {
+        const res = await fetch(`${USGS_PRIMARY_URL}?${params.toString()}`, { signal: usgsAbortCtrl.signal });
+        if (res.ok) gj = await res.json();
+      } catch (e) {
+        if (e.name === 'AbortError') return;
+      }
+
+      // Fallback to USGS National Map NHD Small Scale if primary fails
+      if (!gj || !gj.features) {
+        try {
+          const fbParams = new URLSearchParams({
+            where: "gnis_name IS NOT NULL AND gnis_name <> ''",
+            geometry: `${west.toFixed(4)},${south.toFixed(4)},${east.toFixed(4)},${north.toFixed(4)}`,
+            geometryType: 'esriGeometryEnvelope',
+            inSR: '4326',
+            spatialRel: 'esriSpatialRelIntersects',
+            outFields: 'gnis_name,lengthkm',
+            outSR: '4326',
+            f: 'geojson',
+            resultRecordCount: '1200'
+          });
+          const res2 = await fetch(`${USGS_FALLBACK_URL}?${fbParams.toString()}`, { signal: usgsAbortCtrl.signal });
+          if (res2.ok) gj = await res2.json();
+        } catch (e) {
+          if (e.name === 'AbortError') return;
+        }
+      }
+
+      state.usgsLoading = false;
+      if (!gj || !gj.features) {
+        setTierPill('USGS unavailable • Showing offline atlas', false, 'bg-amber-400');
+        return;
+      }
+
+      ingestUSGSFeatures(gj.features);
+      usgsFetchedTiles.set(cacheKey, true);
+      state.usgsActive = true;
+      renderMap();
+    }
+
+    function ingestUSGSFeatures(features, overrideId = null) {
+      const tempGroups = new Map();
+
+      for (const feat of features) {
+        const p = feat.properties || {};
+        const name = (p.Name || p.NAME || p.gnis_name || p.GNIS_NAME || '').trim();
+        if (!name) continue;
+        const featureType = (p.Feature || p.FEATURE || '').toLowerCase();
+        if (featureType.includes('shoreline') || featureType.includes('dam')) continue;
+
+        const segs = extractSegmentsFromGeoJSON(feat.geometry);
+        if (!segs.length) continue;
+
+        const st = (p.State || p.STATE || '').trim();
+        const miles = Number(p.Miles || p.MILES || (p.lengthkm ? p.lengthkm * 0.621371 : 0)) || 0;
+        const b = computeBounds(segs);
+        const c = b.getCenter();
+        // Bucket by name + rough region cell so two unrelated "Little River"s in ME & CA stay distinct
+        const cell = `${Math.round(c.lat / 4)}_${Math.round(c.lng / 4)}`;
+        const key = overrideId || `usgs-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}__${cell}`;
+
+        if (!tempGroups.has(key)) {
+          tempGroups.set(key, {
+            id: key,
+            name,
+            statesSet: new Set(),
+            miles: 0,
+            segments: [],
+            featureType
+          });
+        }
+        const g = tempGroups.get(key);
+        if (st) st.split(/[\s,-]+/).filter(Boolean).forEach(s => g.statesSet.add(s));
+        g.miles += miles;
+        g.segments.push(...segs);
+      }
+
+      for (const [key, g] of tempGroups.entries()) {
+        if (usgsRiversById.has(key)) {
+          const ex = usgsRiversById.get(key);
+          // Merge non-duplicate segments by start/end coordinate signature
+          const sigs = new Set(ex.segments.map(s => `${s[0][0].toFixed(3)},${s[0][1].toFixed(3)}_${s[s.length-1][0].toFixed(3)},${s[s.length-1][1].toFixed(3)}`));
+          for (const seg of g.segments) {
+            const sig = `${seg[0][0].toFixed(3)},${seg[0][1].toFixed(3)}_${seg[seg.length-1][0].toFixed(3)},${seg[seg.length-1][1].toFixed(3)}`;
+            if (!sigs.has(sig)) {
+              ex.segments.push(seg);
+              sigs.add(sig);
+            }
+          }
+          for (const st of g.statesSet) ex.statesSet.add(st);
+          ex.states = Array.from(ex.statesSet).sort().join(', ');
+          ex.bounds = computeBounds(ex.segments);
+          ex.lengthMi = Math.max(ex.lengthMi, computeLineLengthMiles(ex.segments));
+        } else {
+          const b = computeBounds(g.segments);
+          const c = b.getCenter();
+          const len = Math.max(Math.round(g.miles), computeLineLengthMiles(g.segments));
+          // Check if it matches a curated river to inherit rich topo notes & network links
+          const matchedCuratedId = matchCuratedRiver(g.name, c.lat, c.lng);
+          const curated = matchedCuratedId ? riversById.get(matchedCuratedId) : null;
+
+          usgsRiversById.set(key, {
+            id: key,
+            name: curated ? curated.name : g.name,
+            usgsRawName: g.name,
+            curatedId: matchedCuratedId,
+            tier: curated ? curated.tier : (isRiverLikeName(g.name) ? 3 : 4),
+            isCreek: !isRiverLikeName(g.name) && len < 35,
+            lengthMi: curated ? curated.lengthMi : len,
+            statesSet: g.statesSet,
+            states: curated ? curated.states : Array.from(g.statesSet).sort().join(', '),
+            basin: curated ? curated.basin : inferBasinFromCoords(c.lat, c.lng),
+            source: curated ? curated.source : 'Upstream end (S pin)',
+            mouth: curated ? curated.mouth : 'Downstream end (M pin)',
+            elevDrop: curated ? curated.elevDrop : '',
+            flowsInto: curated ? curated.flowsInto : null,
+            tributaries: curated ? curated.tributaries : [],
+            topoNote: curated ? curated.topoNote : `USGS 1:1,000,000 hydrography waterway${g.statesSet.size ? ' in ' + Array.from(g.statesSet).join(', ') : ''}. Tap Fit Full Route to inspect its surrounding valley and drainage terrain.`,
+            segments: g.segments,
+            bounds: b,
+            curated: !!curated,
+            sourceType: 'usgs',
+            fullRouteFetched: false
+          });
+        }
+      }
+    }
+
+    function matchCuratedRiver(name, lat, lng) {
+      const nk = normName(name);
+      if (nk === 'colorado') return lng > -103.5 ? 'colorado-tx' : 'colorado';
+      if (nk === 'red' && lat > 44.0) return null;
+      if (nk === 'james' && lng < -92.0) return null;
+      if (nk === 'white' && lng < -100.0) return null;
+      const cid = riverIdByName.get(nk);
+      if (cid && riversById.has(cid) && riversById.get(cid).curated) return cid;
+      return null;
+    }
+
+    // Full-Route Tap Completion: fetches all segments of the tapped USGS river beyond viewport
+    async function fetchFullUSGSRoute(river) {
+      if (!river || river.sourceType !== 'usgs' || river.fullRouteFetched) return;
+      const loadingEl = document.getElementById('drawerFullRouteLoading');
+      loadingEl.classList.remove('hidden');
+
+      try {
+        const escaped = (river.usgsRawName || river.name).replace(/'/g, "''");
+        const c = river.bounds.getCenter();
+        // Expand search envelope generously around the tapped river so same-name rivers across the country don't collide
+        const pad = river.curated ? 18 : 6;
+        const params = new URLSearchParams({
+          where: `Name = '${escaped}'`,
+          geometry: `${(c.lng - pad).toFixed(2)},${(c.lat - pad).toFixed(2)},${(c.lng + pad).toFixed(2)},${(c.lat + pad).toFixed(2)}`,
+          geometryType: 'esriGeometryEnvelope',
+          inSR: '4326',
+          spatialRel: 'esriSpatialRelIntersects',
+          outFields: '*',
+          outSR: '4326',
+          returnGeometry: 'true',
+          resultRecordCount: '2000',
+          f: 'geojson'
+        });
+
+        const res = await fetch(`${USGS_PRIMARY_URL}?${params.toString()}`);
+        if (res.ok) {
+          const gj = await res.json();
+          if (gj.features && gj.features.length) {
+            ingestUSGSFeatures(gj.features, river.id);
+            river.fullRouteFetched = true;
+            if (state.selectedRiverId === river.id) {
+              renderSelectionOverlay(river);
+              populateDrawer(river);
+            }
+          }
+        }
+      } catch (_) {
+      } finally {
+        loadingEl.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 7. RENDERING ENGINE (Rivers, Tap-to-Highlight, Flow Animation, Labels)
+    // =========================================================================
+    function getRiverById(id) {
+      return usgsRiversById.get(id) || riversById.get(id) || null;
+    }
+
+    function getActiveRiversForRender() {
+      const z = map.getZoom();
+      const viewBounds = map.getBounds().pad(0.25);
+
+      if (state.drill.active && state.drill.region) {
+        return state.drill.region.riverIds.map(id => riversById.get(id)).filter(Boolean);
+      }
+
+      if (shouldUseUSGS() && state.usgsActive) {
+        const list = [];
+        for (const r of usgsRiversById.values()) {
+          if (!r.bounds.intersects(viewBounds)) continue;
+          if (!state.includeCreeks && r.isCreek) continue;
+          list.push(r);
+        }
+        // Always include currently selected river if it's visible
+        if (state.selectedRiverId) {
+          const sel = getRiverById(state.selectedRiverId);
+          if (sel && !list.find(x => x.id === sel.id)) list.push(sel);
+        }
+        // Fallback to Natural Earth if viewport returned 0 USGS rivers (e.g. ocean/Canada)
+        if (list.length > 0) return list;
+      }
+
+      // Natural Earth + Curated tier logic
+      let maxTier = 1;
+      if (state.densityMode === 'major') maxTier = 1;
+      else if (state.densityMode === 'regional') maxTier = 3;
+      else {
+        if (z <= 5) maxTier = 1;
+        else if (z === 6) maxTier = 2;
+        else maxTier = 3;
+      }
+
+      const list = [];
+      for (const r of riversById.values()) {
+        if (r.id === state.selectedRiverId) {
+          list.push(r);
+          continue;
+        }
+        if (r.tier <= maxTier && r.bounds.intersects(viewBounds)) {
+          list.push(r);
+        }
+      }
+      return list;
+    }
+
+    function getRiverBaseColor(river) {
+      if (state.drill.active) {
+        if (state.drill.completedIds.has(river.id)) return '#10b981';
+        return '#0369a1';
+      }
+      if (state.watershedColors && BASIN_COLORS[river.basin]) {
+        return BASIN_COLORS[river.basin];
+      }
+      return river.tier === 1 ? '#0369a1' : (river.sourceType === 'usgs' ? '#0284c7' : '#0284c7');
+    }
+
+    function updateStatusPill() {
+      if (state.usgsLoading) return;
+      if (state.drill.active) {
+        setTierPill(`Drill: ${state.drill.region.name}`, false, 'bg-amber-400');
+        return;
+      }
+      if (shouldUseUSGS() && state.usgsActive) {
+        const visibleCount = getActiveRiversForRender().length;
+        setTierPill(`USGS 1:1M Active • ${visibleCount} waterways`, false, 'bg-emerald-400');
+      } else if (state.densityMode === 'regional') {
+        setTierPill('Regional 4× Atlas • Zoom in for USGS', false, 'bg-sky-400');
+      } else if (map.getZoom() <= 5) {
+        setTierPill('Major Rivers • Zoom in for USGS 1:1M', false, 'bg-sky-400');
+      } else {
+        setTierPill('Regional Rivers • Zoom to 7+ for USGS 1:1M', false, 'bg-sky-400');
+      }
+    }
+
+    function renderMap() {
+      riversLayerGroup.clearLayers();
+      const visibleRivers = getActiveRiversForRender();
+      const hasSelection = !!state.selectedRiverId && !state.drill.active;
+      const z = map.getZoom();
+
+      for (const river of visibleRivers) {
+        const isSelected = river.id === state.selectedRiverId;
+        const baseColor = getRiverBaseColor(river);
+        const baseWeight = river.tier === 1
+          ? Math.min(4.2, 1.8 + (z - 4) * 0.35)
+          : (river.tier === 2 ? Math.min(3.2, 1.4 + (z - 5) * 0.3) : Math.min(2.6, 1.3 + (z - 7) * 0.25));
+
+        const opacity = hasSelection && !isSelected ? 0.24 : (river.tier === 1 ? 0.92 : 0.82);
+
+        // Visible river polyline(s)
+        L.polyline(river.segments, {
+          pane: 'riversPane',
+          color: baseColor,
+          weight: Math.max(1.3, baseWeight),
+          opacity,
+          lineCap: 'round',
+          lineJoin: 'round',
+          interactive: false
+        }).addTo(riversLayerGroup);
+
+        // Wide invisible hit-target for effortless mobile tapping
+        const hitLine = L.polyline(river.segments, {
+          pane: 'riversPane',
+          color: '#000',
+          weight: 18,
+          opacity: 0,
+          interactive: true
+        }).addTo(riversLayerGroup);
+
+        hitLine.on('click', (e) => {
+          L.DomEvent.stopPropagation(e);
+          if (state.drill.active) {
+            handleDrillTap(river);
+          } else {
+            selectRiver(river.id);
+          }
+        });
+      }
+
+      if (state.selectedRiverId && !state.drill.active) {
+        const sel = getRiverById(state.selectedRiverId);
+        if (sel) renderSelectionOverlay(sel);
+      }
+
+      renderLabels(visibleRivers);
+      updateStatusPill();
+    }
+
+    // Find endpoints (first point of longest/upstream-most segment, last point of downstream-most)
+    function getEndpoints(river) {
+      if (river.curated && CURATED_RIVERS.find(c => c.id === (river.curatedId || river.id))) {
+        const c = CURATED_RIVERS.find(x => x.id === (river.curatedId || river.id));
+        return { start: c.coords[0], end: c.coords[c.coords.length - 1] };
+      }
+      // For multi-segment USGS / NE rivers: pick farthest pair of endpoints
+      const pts = [];
+      for (const seg of river.segments) {
+        if (seg.length) {
+          pts.push(seg[0], seg[seg.length - 1]);
+        }
+      }
+      if (pts.length < 2) return null;
+      let bestA = pts[0], bestB = pts[pts.length - 1], maxDist = -1;
+      // Sample up to 60 endpoints for speed
+      const step = Math.max(1, Math.floor(pts.length / 60));
+      for (let i = 0; i < pts.length; i += step) {
+        for (let j = i + step; j < pts.length; j += step) {
+          const d = (pts[i][0] - pts[j][0]) ** 2 + (pts[i][1] - pts[j][1]) ** 2;
+          if (d > maxDist) {
+            maxDist = d;
+            bestA = pts[i];
+            bestB = pts[j];
+          }
+        }
+      }
+      return { start: bestA, end: bestB };
+    }
+
+    function renderSelectionOverlay(river) {
+      highlightLayerGroup.clearLayers();
+      pinsLayerGroup.clearLayers();
+
+      // 1. Highlight downstream parent chain (Sky-cyan)
+      const parentChain = [];
+      let currParent = river.flowsInto;
+      const seen = new Set([river.name]);
+      while (currParent && !seen.has(currParent)) {
+        seen.add(currParent);
+        const pid = riverIdByName.get(normName(currParent));
+        const pObj = pid ? riversById.get(pid) : null;
+        if (!pObj) break;
+        parentChain.push(pObj);
+        currParent = pObj.flowsInto;
+      }
+
+      for (const p of parentChain) {
+        L.polyline(p.segments, {
+          pane: 'highlightPane',
+          color: '#38bdf8',
+          weight: 5,
+          opacity: 0.78,
+          lineCap: 'round',
+          interactive: false
+        }).addTo(highlightLayerGroup);
+      }
+
+      // 2. Highlight direct tributaries (Mint-teal)
+      if (river.tributaries && river.tributaries.length) {
+        for (const tName of river.tributaries) {
+          const tid = riverIdByName.get(normName(tName));
+          const tObj = tid ? riversById.get(tid) : null;
+          if (tObj) {
+            L.polyline(tObj.segments, {
+              pane: 'highlightPane',
+              color: '#2dd4bf',
+              weight: 3.6,
+              opacity: 0.75,
+              lineCap: 'round',
+              interactive: false
+            }).addTo(highlightLayerGroup);
+          }
+        }
+      }
+
+      // 3. Selected river amber-gold outer glow + solid core + animated downstream flow dashes
+      L.polyline(river.segments, {
+        pane: 'highlightPane',
+        color: '#fbbf24',
+        weight: 10,
+        opacity: 0.32,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false
+      }).addTo(highlightLayerGroup);
+
+      L.polyline(river.segments, {
+        pane: 'highlightPane',
+        color: '#f59e0b',
+        weight: 4.5,
+        opacity: 1,
+        lineCap: 'round',
+        lineJoin: 'round',
+        interactive: false
+      }).addTo(highlightLayerGroup);
+
+      // Animated downstream dashes (use curated ordered coords when available for accurate direction)
+      const curatedMatch = CURATED_RIVERS.find(c => c.id === (river.curatedId || river.id));
+      const flowSegs = curatedMatch ? [curatedMatch.coords] : river.segments;
+      L.polyline(flowSegs, {
+        pane: 'highlightPane',
+        color: '#fef3c7',
+        weight: 2.2,
+        opacity: 0.9,
+        className: 'river-flow-downstream',
+        interactive: false
+      }).addTo(highlightLayerGroup);
+
+      // 4. Headwaters (S) & Mouth (M) Pins
+      const ep = getEndpoints(river);
+      if (ep) {
+        L.marker(ep.start, {
+          pane: 'pinsPane',
+          icon: L.divIcon({
+            className: '',
+            html: '<div class="endpoint-pin source">S</div>',
+            iconSize: [0, 0]
+          })
+        }).bindTooltip(`Headwaters: ${river.source}`, {
+          direction: 'top', offset: [0, -12], className: 'custom-endpoint-tip'
+        }).addTo(pinsLayerGroup);
+
+        L.marker(ep.end, {
+          pane: 'pinsPane',
+          icon: L.divIcon({
+            className: '',
+            html: '<div class="endpoint-pin mouth">M</div>',
+            iconSize: [0, 0]
+          })
+        }).bindTooltip(`Mouth: ${river.mouth}`, {
+          direction: 'top', offset: [0, -12], className: 'custom-endpoint-tip'
+        }).addTo(pinsLayerGroup);
+      }
+    }
+
+    // =========================================================================
+    // 8. SMART VIEWPORT-AWARE COLLISION-FREE LABELS
+    // =========================================================================
+    function renderLabels(visibleRivers) {
+      labelsLayerGroup.clearLayers();
+      if (!state.labelsOn || state.drill.active) return;
+
+      const viewBounds = map.getBounds().pad(-0.04);
+      const mapSize = map.getSize();
+      const placedBoxes = [];
+
+      const selRiver = state.selectedRiverId ? getRiverById(state.selectedRiverId) : null;
+      const connectedParents = new Set();
+      const connectedTribs = new Set();
+      if (selRiver) {
+        if (selRiver.flowsInto) connectedParents.add(normName(selRiver.flowsInto));
+        (selRiver.tributaries || []).forEach(t => connectedTribs.add(normName(t)));
+      }
+
+      // Priority sort: Selected -> Connected -> Curated Tier 1 -> Longer rivers
+      const sorted = [...visibleRivers].sort((a, b) => {
+        if (a.id === state.selectedRiverId) return -1;
+        if (b.id === state.selectedRiverId) return 1;
+        const aConn = connectedParents.has(normName(a.name)) || connectedTribs.has(normName(a.name));
+        const bConn = connectedParents.has(normName(b.name)) || connectedTribs.has(normName(b.name));
+        if (aConn !== bConn) return aConn ? -1 : 1;
+        if (a.tier !== b.tier) return a.tier - b.tier;
+        return (b.lengthMi || 0) - (a.lengthMi || 0);
+      });
+
+      const maxLabels = mapSize.x < 640 ? 28 : 48;
+      let count = 0;
+
+      for (const river of sorted) {
+        if (count >= maxLabels) break;
+
+        // Collect visible points inside padded viewport
+        let bestVisibleRun = [];
+        for (const seg of river.segments) {
+          let currentRun = [];
+          for (const pt of seg) {
+            if (viewBounds.contains(pt)) {
+              currentRun.push(pt);
+            } else {
+              if (currentRun.length > bestVisibleRun.length) bestVisibleRun = currentRun;
+              currentRun = [];
+            }
+          }
+          if (currentRun.length > bestVisibleRun.length) bestVisibleRun = currentRun;
+        }
+
+        if (!bestVisibleRun.length) {
+          // Check if a segment crosses through viewport with no vertices inside
+          const center = river.bounds.getCenter();
+          if (viewBounds.contains(center)) bestVisibleRun = [center];
+          else continue;
+        }
+
+        // Measure pixel span of the visible river segment
+        const pStart = map.latLngToContainerPoint(bestVisibleRun[0]);
+        const pEnd = map.latLngToContainerPoint(bestVisibleRun[bestVisibleRun.length - 1]);
+        const pxSpan = Math.hypot(pEnd.x - pStart.x, pEnd.y - pStart.y);
+
+        // Place 2 well-spaced labels if a long river stretches across >52% of the screen
+        const anchorFractions = (pxSpan > Math.min(mapSize.x, mapSize.y) * 0.52 && bestVisibleRun.length >= 4)
+          ? [0.28, 0.72]
+          : [0.5];
+
+        const labelText = river.name.replace(/\s+River$/i, '');
+        const estW = Math.max(46, labelText.length * 6.8 + 18);
+        const estH = 22;
+
+        const isSel = river.id === state.selectedRiverId;
+        const isParent = connectedParents.has(normName(river.name));
+        const isTrib = connectedTribs.has(normName(river.name));
+
+        let cls = 'river-label-pill';
+        if (isSel) cls += ' selected';
+        else if (isParent) cls += ' parent-conn';
+        else if (isTrib) cls += ' trib-conn';
+        else if (river.tier === 1) cls += ' tier-1';
+        else if (river.sourceType === 'usgs') cls += ' tier-usgs';
+
+        for (const frac of anchorFractions) {
+          const idx = Math.min(bestVisibleRun.length - 1, Math.floor(bestVisibleRun.length * frac));
+          const latlng = bestVisibleRun[idx];
+          const pt = map.latLngToContainerPoint(latlng);
+
+          const box = {
+            x1: pt.x - estW / 2 - 4,
+            y1: pt.y - estH / 2 - 3,
+            x2: pt.x + estW / 2 + 4,
+            y2: pt.y + estH / 2 + 3
+          };
+
+          const collides = !isSel && placedBoxes.some(b =>
+            !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2)
+          );
+          if (collides) continue;
+
+          placedBoxes.push(box);
+          count++;
+
+          const marker = L.marker(latlng, {
+            pane: 'labelsPane',
+            zIndexOffset: isSel ? 900 : (river.tier === 1 ? 300 : 100),
+            icon: L.divIcon({
+              className: '',
+              html: `<div class="${cls}">${labelText}</div>`,
+              iconSize: [0, 0]
+            })
+          }).addTo(labelsLayerGroup);
+
+          marker.on('click', (e) => {
+            L.DomEvent.stopPropagation(e);
+            selectRiver(river.id);
+          });
+        }
+      }
+    }
+
+    // =========================================================================
+    // 9. RIVER SELECTION & BOTTOM SHEET
+    // =========================================================================
+    const riverDrawer = document.getElementById('riverDrawer');
+    const statusStack = document.getElementById('statusStack');
+
+    function selectRiver(id, flyTo = false) {
+      const river = getRiverById(id);
+      if (!river) return;
+      state.selectedRiverId = id;
+      renderMap();
+      populateDrawer(river);
+      openDrawer();
+
+      if (flyTo && river.bounds && river.bounds.isValid()) {
+        map.fitBounds(river.bounds, { paddingTopLeft: [30, 80], paddingBottomRight: [30, 260], maxZoom: 11 });
+      }
+      if (river.sourceType === 'usgs' && !river.fullRouteFetched) {
+        fetchFullUSGSRoute(river);
+      }
+    }
+
+    function clearSelection() {
+      state.selectedRiverId = null;
+      highlightLayerGroup.clearLayers();
+      pinsLayerGroup.clearLayers();
+      closeDrawer();
+      renderMap();
+    }
+
+    function openDrawer() {
+      riverDrawer.classList.remove('translate-y-full');
+      statusStack.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    function closeDrawer() {
+      riverDrawer.classList.add('translate-y-full');
+      statusStack.classList.remove('opacity-0', 'pointer-events-none');
+    }
+
+    function populateDrawer(river) {
+      document.getElementById('drawerRiverName').textContent = river.name;
+      const tierBadge = document.getElementById('drawerTierBadge');
+      if (river.sourceType === 'usgs') {
+        tierBadge.textContent = river.curated ? 'Major • USGS 1:1M' : 'USGS 1:1M';
+      } else if (river.tier === 1) {
+        tierBadge.textContent = 'Major River';
+      } else {
+        tierBadge.textContent = 'Regional River';
+      }
+
+      document.getElementById('drawerLength').textContent = river.lengthMi ? `~${river.lengthMi.toLocaleString()} mi` : '';
+      document.getElementById('drawerStates').textContent = river.states ? `• ${river.states}` : '';
+      document.getElementById('drawerElevDrop').textContent = river.elevDrop ? `• ${river.elevDrop}` : '';
+      document.getElementById('drawerTopoNote').textContent = river.topoNote || '';
+
+      // Watershed expandable (collapsed by default on new selection)
+      document.getElementById('drawerWatershedBox').classList.add('hidden');
+      document.getElementById('watershedChevron').classList.remove('rotate-90');
+      document.getElementById('watershedToggleText').textContent = 'Show Watershed Info';
+      document.getElementById('drawerBasin').textContent = river.basin || 'US Drainage Basin';
+      document.getElementById('drawerSource').textContent = river.source || 'Headwaters (S pin)';
+      document.getElementById('drawerMouth').textContent = river.mouth || 'Mouth (M pin)';
+
+      // Network links (Flows Into + Tributaries)
+      const parentRow = document.getElementById('drawerParentRow');
+      const parentChip = document.getElementById('drawerParentChip');
+      if (river.flowsInto) {
+        parentRow.classList.remove('hidden');
+        parentChip.textContent = river.flowsInto;
+        parentChip.onclick = () => {
+          const pid = riverIdByName.get(normName(river.flowsInto));
+          if (pid) selectRiver(pid, true);
+        };
+      } else {
+        parentRow.classList.add('hidden');
+      }
+
+      const tribsRow = document.getElementById('drawerTribsRow');
+      const tribsList = document.getElementById('drawerTribsList');
+      tribsList.innerHTML = '';
+      if (river.tributaries && river.tributaries.length) {
+        tribsRow.classList.remove('hidden');
+        for (const tName of river.tributaries) {
+          const btn = document.createElement('button');
+          btn.className = 'px-2 py-0.5 rounded-full bg-teal-500/20 hover:bg-teal-500/35 text-teal-300 border border-teal-400/40 font-medium transition';
+          btn.textContent = tName;
+          btn.onclick = () => {
+            const tid = riverIdByName.get(normName(tName));
+            if (tid) selectRiver(tid, true);
+            else runSearchAndSelect(tName);
+          };
+          tribsList.appendChild(btn);
+        }
+      } else {
+        tribsRow.classList.add('hidden');
+      }
+
+      updateStudiedUI(river);
+    }
+
+    function updateStudiedUI(river) {
+      const key = river.curatedId || river.id;
+      const isStudied = state.studied.has(key);
+      document.getElementById('drawerStudiedBadge').classList.toggle('hidden', !isStudied);
+      const btn = document.getElementById('markStudiedBtn');
+      if (isStudied) {
+        btn.textContent = '✓ Studied';
+        btn.className = 'flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-600/25 hover:bg-emerald-600/35 text-emerald-300 font-semibold text-xs border border-emerald-500/40 transition active:scale-95';
+      } else {
+        btn.textContent = 'Mark Studied';
+        btn.className = 'flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold text-xs border border-slate-700 transition active:scale-95';
+      }
+      refreshProgressCounter();
+    }
+
+    function refreshProgressCounter() {
+      const total = CURATED_RIVERS.length;
+      const n = state.studied.size;
+      document.getElementById('studiedCountText').textContent = `${n} / ${total} core`;
+      const pct = Math.min(100, Math.round((n / total) * 100));
+      document.getElementById('studiedProgressBar').style.width = `${pct}%`;
+    }
+    refreshProgressCounter();
+
+    // =========================================================================
+    // 10. COLLAPSIBLE LIVE NATIONWIDE SEARCH
+    // =========================================================================
+    const brandBadge = document.getElementById('brandBadge');
+    const searchContainer = document.getElementById('searchContainer');
+    const openSearchBtn = document.getElementById('openSearchBtn');
+    const closeSearchBtn = document.getElementById('closeSearchBtn');
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+    const searchIcon = document.getElementById('searchIcon');
+    const searchSpinner = document.getElementById('searchSpinner');
+
+    function openSearch() {
+      brandBadge.classList.add('hidden');
+      openSearchBtn.classList.add('hidden');
+      searchContainer.classList.remove('hidden');
+      searchInput.focus();
+    }
+
+    function closeSearch() {
+      searchContainer.classList.add('hidden');
+      searchResults.classList.add('hidden');
+      brandBadge.classList.remove('hidden');
+      openSearchBtn.classList.remove('hidden');
+      searchInput.value = '';
+    }
+
+    openSearchBtn.onclick = openSearch;
+    closeSearchBtn.onclick = closeSearch;
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim();
+      clearTimeout(searchDebounceTimer);
+      if (q.length < 2) {
+        searchResults.classList.add('hidden');
+        return;
+      }
+
+      // 1. Instant local results (curated + Natural Earth + cached USGS)
+      const localMatches = [];
+      const ql = q.toLowerCase();
+      for (const r of riversById.values()) {
+        if (r.name.toLowerCase().includes(ql)) {
+          localMatches.push({ type: 'local', id: r.id, name: r.name, sub: r.states || r.basin, badge: r.curated ? 'Atlas' : 'NE' });
+        }
+      }
+      localMatches.sort((a, b) => (a.name.toLowerCase().startsWith(ql) ? -1 : 1));
+      renderSearchDropdown(localMatches.slice(0, 8), true);
+
+      // 2. Live USGS nationwide query
+      searchDebounceTimer = setTimeout(() => queryUSGSByName(q, localMatches.slice(0, 6)), 280);
+    });
+
+    async function queryUSGSByName(q, localMatches) {
+      if (searchAbortCtrl) searchAbortCtrl.abort();
+      searchAbortCtrl = new AbortController();
+      searchIcon.classList.add('hidden');
+      searchSpinner.classList.remove('hidden');
+
+      try {
+        const safe = q.toUpperCase().replace(/'/g, "''");
+        const params = new URLSearchParams({
+          where: `UPPER(Name) LIKE '%${safe}%'`,
+          outFields: 'Name,State,Miles',
+          returnGeometry: 'false',
+          resultRecordCount: '120',
+          f: 'json'
+        });
+        const res = await fetch(`${USGS_PRIMARY_URL}?${params.toString()}`, { signal: searchAbortCtrl.signal });
+        if (!res.ok) throw new Error('USGS search error');
+        const data = await res.json();
+
+        const grouped = new Map();
+        for (const f of (data.features || [])) {
+          const a = f.attributes || {};
+          const name = (a.Name || a.NAME || '').trim();
+          if (!name) continue;
+          const st = (a.State || a.STATE || '').trim();
+          const key = `${name.toLowerCase()}|${st}`;
+          if (!grouped.has(key)) grouped.set(key, { name, state: st, miles: 0 });
+          grouped.get(key).miles += Number(a.Miles || a.MILES || 0);
+        }
+
+        const remoteMatches = Array.from(grouped.values())
+          .sort((a, b) => {
+            const aStarts = a.name.toLowerCase().startsWith(q.toLowerCase()) ? 1 : 0;
+            const bStarts = b.name.toLowerCase().startsWith(q.toLowerCase()) ? 1 : 0;
+            if (aStarts !== bStarts) return bStarts - aStarts;
+            return b.miles - a.miles;
+          })
+          .slice(0, 12)
+          .map(x => ({
+            type: 'usgs',
+            name: x.name,
+            state: x.state,
+            sub: `${x.state || 'USA'}${x.miles > 1 ? ` • ~${Math.round(x.miles)} mi` : ''}`,
+            badge: 'USGS 1:1M'
+          }));
+
+        // Deduplicate by name+state against localMatches
+        const seen = new Set(localMatches.map(m => m.name.toLowerCase()));
+        const combined = [...localMatches];
+        for (const rm of remoteMatches) {
+          if (!seen.has(rm.name.toLowerCase()) || rm.state) {
+            combined.push(rm);
+          }
+        }
+        renderSearchDropdown(combined.slice(0, 14), false);
+      } catch (e) {
+        if (e.name !== 'AbortError') renderSearchDropdown(localMatches, false);
+      } finally {
+        searchSpinner.classList.add('hidden');
+        searchIcon.classList.remove('hidden');
+      }
+    }
+
+    function renderSearchDropdown(items, searchingRemote) {
+      searchResults.innerHTML = '';
+      if (!items.length && !searchingRemote) {
+        searchResults.innerHTML = '<li class="px-3.5 py-3 text-xs text-slate-400">No matching US rivers found.</li>';
+        searchResults.classList.remove('hidden');
+        return;
+      }
+      for (const item of items) {
+        const li = document.createElement('li');
+        li.className = 'px-3.5 py-2.5 hover:bg-slate-800/90 cursor-pointer flex items-center justify-between gap-2 transition';
+        li.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-white truncate">${item.name}</div>
+            <div class="text-[11px] text-slate-400 truncate">${item.sub || ''}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0 ${item.type === 'usgs' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-sky-500/20 text-sky-300'}">${item.badge}</span>
+        `;
+        li.onclick = () => {
+          closeSearch();
+          if (item.type === 'local') {
+            selectRiver(item.id, true);
+          } else {
+            fetchAndSelectUSGSRiver(item.name, item.state);
+          }
+        };
+        searchResults.appendChild(li);
+      }
+      searchResults.classList.remove('hidden');
+    }
+
+    async function fetchAndSelectUSGSRiver(name, stateCode) {
+      setTierPill(`Finding ${name}...`, true);
+      try {
+        const safeName = name.replace(/'/g, "''");
+        let where = `Name = '${safeName}'`;
+        if (stateCode && stateCode.length === 2) {
+          where += ` AND State LIKE '%${stateCode}%'`;
+        }
+        const params = new URLSearchParams({
+          where,
+          outFields: '*',
+          outSR: '4326',
+          returnGeometry: 'true',
+          resultRecordCount: '2000',
+          f: 'geojson'
+        });
+        const res = await fetch(`${USGS_PRIMARY_URL}?${params.toString()}`);
+        const gj = await res.json();
+        if (gj.features && gj.features.length) {
+          const customId = `usgs-search-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${stateCode || 'us'}`;
+          ingestUSGSFeatures(gj.features, customId);
+          const river = usgsRiversById.get(customId);
+          if (river) {
+            river.fullRouteFetched = true;
+            state.usgsActive = true;
+            selectRiver(customId, true);
+          }
+        }
+      } catch (_) {
+      } finally {
+        state.usgsLoading = false;
+        updateStatusPill();
+      }
+    }
+
+    async function runSearchAndSelect(name) {
+      await fetchAndSelectUSGSRiver(name, '');
+    }
+
+    // =========================================================================
+    // 11. REGIONAL DRILLS ENGINE
+    // =========================================================================
+    const drillsModal = document.getElementById('drillsModal');
+    const drillBanner = document.getElementById('drillBanner');
+    const drillSummaryModal = document.getElementById('drillSummaryModal');
+
+    function openDrillsModal() {
+      const list = document.getElementById('drillRegionsList');
+      list.innerHTML = '';
+      for (const reg of DRILL_REGIONS) {
+        const best = state.drillBests[reg.id];
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left p-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/75 hover:border-amber-400/50 transition flex items-center justify-between gap-3';
+        btn.innerHTML = `
+          <div>
+            <div class="text-sm font-bold text-white">${reg.name}</div>
+            <div class="text-xs text-slate-400 mt-0.5">${reg.desc}</div>
+            <div class="text-[11px] text-sky-400 font-medium mt-1">${reg.riverIds.length} rivers</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-[10px] uppercase text-slate-400">Best</div>
+            <div class="text-sm font-bold ${best ? 'text-emerald-400' : 'text-slate-500'}">${best ? best + '%' : '—'}</div>
+          </div>
+        `;
+        btn.onclick = () => {
+          drillsModal.classList.add('hidden');
+          startDrill(reg);
+        };
+        list.appendChild(btn);
+      }
+      drillsModal.classList.remove('hidden');
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startDrill(region, subsetIds = null) {
+      clearSelection();
+      const d = state.drill;
+      d.active = true;
+      d.region = region;
+      d.queue = shuffle(subsetIds || region.riverIds);
+      d.index = 0;
+      d.firstTryHits = 0;
+      d.attemptsOnCurrent = 0;
+      d.streak = 0;
+      d.bestStreak = 0;
+      d.missedIds = new Set();
+      d.completedIds = new Set();
+      d.prevLabelsOn = state.labelsOn;
+
+      state.labelsOn = false;
+      updateLabelsButtonUI();
+      drillBanner.classList.remove('hidden');
+      map.fitBounds(region.bounds, { paddingTopLeft: [20, 120], paddingBottomRight: [20, 40] });
+      updateDrillUI();
+      renderMap();
+    }
+
+    function updateDrillUI() {
+      const d = state.drill;
+      const target = riversById.get(d.queue[d.index]);
+      document.getElementById('drillRegionTag').textContent = d.region.name;
+      document.getElementById('drillProgress').textContent = `${d.index + 1} / ${d.queue.length}`;
+      document.getElementById('drillPrompt').textContent = `Find: ${target ? target.name : ''}`;
+      document.getElementById('drillStreak').textContent = d.streak;
+    }
+
+    function flashRiver(river, color) {
+      const fl = L.polyline(river.segments, {
+        pane: 'highlightPane',
+        color,
+        weight: 6,
+        opacity: 0.95,
+        interactive: false
+      }).addTo(highlightLayerGroup);
+      setTimeout(() => highlightLayerGroup.removeLayer(fl), 850);
+    }
+
+    function handleDrillTap(tappedRiver) {
+      const d = state.drill;
+      const targetId = d.queue[d.index];
+      const target = riversById.get(targetId);
+      const fb = document.getElementById('drillFeedback');
+
+      if (tappedRiver.id === targetId) {
+        if (d.attemptsOnCurrent === 0) d.firstTryHits++;
+        d.streak++;
+        if (d.streak > d.bestStreak) d.bestStreak = d.streak;
+        d.completedIds.add(targetId);
+        flashRiver(tappedRiver, '#10b981');
+        fb.textContent = `✓ Correct! That's the ${tappedRiver.name}.`;
+        fb.className = 'text-xs text-emerald-400 font-semibold truncate';
+        d.index++;
+        d.attemptsOnCurrent = 0;
+
+        if (d.index >= d.queue.length) {
+          setTimeout(finishDrill, 600);
+        } else {
+          updateDrillUI();
+          renderMap();
+        }
+      } else {
+        d.attemptsOnCurrent++;
+        d.streak = 0;
+        d.missedIds.add(targetId);
+        flashRiver(tappedRiver, '#f43f5e');
+        fb.textContent = `✗ You tapped ${tappedRiver.name}. Try again!`;
+        fb.className = 'text-xs text-rose-400 font-medium truncate';
+        document.getElementById('drillStreak').textContent = '0';
+      }
+    }
+
+    function finishDrill() {
+      const d = state.drill;
+      const total = d.queue.length;
+      const acc = Math.round((d.firstTryHits / total) * 100);
+      if (!state.drillBests[d.region.id] || acc > state.drillBests[d.region.id]) {
+        state.drillBests[d.region.id] = acc;
+        localStorage.setItem(STORAGE_BESTS, JSON.stringify(state.drillBests));
+      }
+
+      document.getElementById('summarySubtitle').textContent = d.region.name;
+      document.getElementById('summaryScore').textContent = `${d.firstTryHits}/${total}`;
+      document.getElementById('summaryAcc').textContent = `${acc}%`;
+      document.getElementById('summaryStreak').textContent = d.bestStreak;
+
+      const retryBtn = document.getElementById('retryMissedBtn');
+      if (d.missedIds.size > 0) {
+        retryBtn.classList.remove('hidden');
+        retryBtn.textContent = `Retry ${d.missedIds.size} Missed River${d.missedIds.size > 1 ? 's' : ''}`;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+      drillSummaryModal.classList.remove('hidden');
+    }
+
+    function exitDrill() {
+      state.drill.active = false;
+      state.labelsOn = state.drill.prevLabelsOn;
+      updateLabelsButtonUI();
+      drillBanner.classList.add('hidden');
+      drillSummaryModal.classList.add('hidden');
+      highlightLayerGroup.clearLayers();
+      renderMap();
+    }
+
+    document.getElementById('drillHintBtn').onclick = () => {
+      const d = state.drill;
+      const target = riversById.get(d.queue[d.index]);
+      if (!target) return;
+      d.attemptsOnCurrent++;
+      d.missedIds.add(target.id);
+      const fb = document.getElementById('drillFeedback');
+      fb.textContent = `Hint: ${target.states} (${target.basin})`;
+      fb.className = 'text-xs text-sky-300 font-medium truncate';
+      map.panTo(target.bounds.getCenter(), { animate: true });
+    };
+
+    document.getElementById('drillSkipBtn').onclick = () => {
+      const d = state.drill;
+      const target = riversById.get(d.queue[d.index]);
+      if (target) {
+        d.missedIds.add(target.id);
+        flashRiver(target, '#f59e0b');
+        document.getElementById('drillFeedback').textContent = `Skipped — highlighted ${target.name} in gold.`;
+      }
+      d.streak = 0;
+      d.index++;
+      d.attemptsOnCurrent = 0;
+      if (d.index >= d.queue.length) setTimeout(finishDrill, 600);
+      else updateDrillUI();
+    };
+
+    document.getElementById('drillExitBtn').onclick = exitDrill;
+    document.getElementById('retryMissedBtn').onclick = () => {
+      drillSummaryModal.classList.add('hidden');
+      startDrill(state.drill.region, Array.from(state.drill.missedIds));
+    };
+    document.getElementById('replayRegionBtn').onclick = () => {
+      drillSummaryModal.classList.add('hidden');
+      startDrill(state.drill.region);
+    };
+    document.getElementById('closeSummaryBtn').onclick = exitDrill;
+
+    // =========================================================================
+    // 12. UI EVENT WIRING
+    // =========================================================================
+    function updateLabelsButtonUI() {
+      const btn = document.getElementById('labelsToggleBtn');
+      const txt = document.getElementById('labelsBtnText');
+      if (state.labelsOn) {
+        btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-600/90 hover:bg-sky-500 text-white text-xs font-semibold shadow-lg border border-sky-400/40 backdrop-blur-md transition active:scale-95';
+        txt.textContent = 'Labels ON';
+      } else {
+        btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-300 text-xs font-semibold shadow-lg border border-slate-700/75 backdrop-blur-md transition active:scale-95';
+        txt.textContent = 'Labels OFF';
+      }
+    }
+
+    document.getElementById('labelsToggleBtn').onclick = () => {
+      state.labelsOn = !state.labelsOn;
+      updateLabelsButtonUI();
+      renderMap();
+    };
+
+    document.getElementById('drillsBtn').onclick = openDrillsModal;
+    document.getElementById('closeDrillsModalBtn').onclick = () => drillsModal.classList.add('hidden');
+    drillsModal.addEventListener('click', (e) => { if (e.target === drillsModal) drillsModal.classList.add('hidden'); });
+
+    // Layers drawer
+    const layersOverlay = document.getElementById('layersOverlay');
+    document.getElementById('layersBtn').onclick = () => layersOverlay.classList.remove('hidden');
+    document.getElementById('closeLayersBtn').onclick = () => layersOverlay.classList.add('hidden');
+    layersOverlay.addEventListener('click', (e) => { if (e.target === layersOverlay) layersOverlay.classList.add('hidden'); });
+
+    function refreshLayerButtons() {
+      document.querySelectorAll('.basemap-btn').forEach(btn => {
+        const active = btn.dataset.basemap === state.basemap;
+        btn.className = `basemap-btn text-left px-3 py-2 rounded-xl border text-xs font-medium transition ${
+          active ? 'bg-sky-600/25 border-sky-400 text-white' : 'bg-slate-800/60 border-slate-800 text-slate-300 hover:bg-slate-800'
+        }`;
+      });
+      document.querySelectorAll('.density-btn').forEach(btn => {
+        const active = btn.dataset.density === state.densityMode;
+        btn.className = `density-btn px-2.5 py-2 rounded-xl border text-xs font-semibold transition ${
+          active ? 'bg-sky-600/25 border-sky-400 text-white' : 'bg-slate-800/60 border-slate-800 text-slate-300 hover:bg-slate-800'
+        }`;
+      });
+    }
+    refreshLayerButtons();
+
+    document.querySelectorAll('.basemap-btn').forEach(btn => {
+      btn.onclick = () => {
+        const key = btn.dataset.basemap;
+        if (key === state.basemap) return;
+        map.removeLayer(activeBasemapLayer);
+        activeBasemapLayer = BASEMAPS[key].addTo(map);
+        state.basemap = key;
+        refreshLayerButtons();
+      };
+    });
+
+    document.querySelectorAll('.density-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.densityMode = btn.dataset.density;
+        refreshLayerButtons();
+        if (shouldUseUSGS()) fetchUSGSForViewport();
+        else renderMap();
+      };
+    });
+
+    document.getElementById('toggleCreeks').onchange = (e) => {
+      state.includeCreeks = e.target.checked;
+      renderMap();
+    };
+
+    document.getElementById('toggleTerrain').onchange = (e) => {
+      state.showTerrain = e.target.checked;
+      if (state.showTerrain) terrainLayerGroup.addTo(map);
+      else map.removeLayer(terrainLayerGroup);
+    };
+
+    document.getElementById('toggleWatershedColors').onchange = (e) => {
+      state.watershedColors = e.target.checked;
+      document.getElementById('watershedLegend').classList.toggle('hidden', !state.watershedColors);
+      renderMap();
+    };
+
+    document.getElementById('toggleStates').onchange = (e) => {
+      state.showStates = e.target.checked;
+      if (state.showStates) statesLayerGroup.addTo(map);
+      else map.removeLayer(statesLayerGroup);
+    };
+
+    document.getElementById('resetProgressBtn').onclick = () => {
+      state.studied.clear();
+      localStorage.removeItem(STORAGE_STUDIED);
+      refreshProgressCounter();
+      if (state.selectedRiverId) {
+        const r = getRiverById(state.selectedRiverId);
+        if (r) updateStudiedUI(r);
+      }
+    };
+
+    // Drawer controls
+    document.getElementById('closeDrawerBtn').onclick = clearSelection;
+    document.getElementById('fitRouteBtn').onclick = () => {
+      const r = getRiverById(state.selectedRiverId);
+      if (r && r.bounds && r.bounds.isValid()) {
+        map.fitBounds(r.bounds, { paddingTopLeft: [30, 80], paddingBottomRight: [30, 260], maxZoom: 12 });
+      }
+    };
+    document.getElementById('markStudiedBtn').onclick = () => {
+      const r = getRiverById(state.selectedRiverId);
+      if (!r) return;
+      const key = r.curatedId || r.id;
+      if (state.studied.has(key)) state.studied.delete(key);
+      else state.studied.add(key);
+      localStorage.setItem(STORAGE_STUDIED, JSON.stringify(Array.from(state.studied)));
+      updateStudiedUI(r);
+    };
+    document.getElementById('toggleWatershedInfoBtn').onclick = () => {
+      const box = document.getElementById('drawerWatershedBox');
+      const chev = document.getElementById('watershedChevron');
+      const txt = document.getElementById('watershedToggleText');
+      const isHidden = box.classList.toggle('hidden');
+      chev.classList.toggle('rotate-90', !isHidden);
+      txt.textContent = isHidden ? 'Show Watershed Info' : 'Hide Watershed Info';
+    };
+
+    // Map interaction events
+    map.on('click', () => {
+      if (!state.drill.active && state.selectedRiverId) clearSelection();
+    });
+
+    map.on('moveend zoomend', () => {
+      renderMap();
+      clearTimeout(usgsDebounceTimer);
+      if (shouldUseUSGS()) {
+        usgsDebounceTimer = setTimeout(fetchUSGSForViewport, 320);
+      }
+    });
+
+    // Initial render
+    renderMap();
+  })();
+  </script>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
