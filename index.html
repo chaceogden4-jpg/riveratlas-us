@@ -1,0 +1,407 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>RiverAtlas US v4 — Nationwide USGS 1:1M Topographic River Atlas</title>
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M16 48 C26 38, 22 28, 34 22 C42 18, 44 14, 48 12' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M26 36 C34 34, 42 36, 50 42' fill='none' stroke='%232dd4bf' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='48' cy='12' r='4' fill='%2310b981'/%3E%3Ccircle cx='16' cy='48' r='4' fill='%23f59e0b'/%3E%3C/svg%3E" />
+
+  <!-- Fonts: Inter (UI) & Playfair Display (Cartographic Terrain Labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Leaflet 1.9.4 -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+
+    #map {
+      width: 100vw;
+      height: 100dvh;
+      z-index: 1;
+      background: #cbd5e1;
+    }
+
+    .safe-top {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+
+    /* Viewport-aware River Label Pills */
+    .river-label-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+    .river-label-pill:hover {
+      background: rgba(30, 41, 59, 0.96);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+    .river-label-pill.tier-1 {
+      font-size: 11.5px;
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+    .river-label-pill.tier-usgs {
+      font-size: 10.5px;
+      padding: 1.5px 6.5px;
+      background: rgba(15, 23, 42, 0.8);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .river-label-pill.selected {
+      background: #d97706;
+      border-color: #fde68a;
+      color: #ffffff;
+      z-index: 1000 !important;
+    }
+    .river-label-pill.parent-conn {
+      background: rgba(2, 132, 199, 0.92);
+      border-color: #bae6fd;
+      color: #ffffff;
+    }
+    .river-label-pill.trib-conn {
+      background: rgba(13, 148, 136, 0.9);
+      border-color: #99f6e4;
+      color: #ffffff;
+    }
+
+    /* Classic Cartographic Mountain Range & Divide Labels */
+    .terrain-label {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      color: rgba(51, 65, 85, 0.8);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 10.5px;
+      white-space: nowrap;
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.88), 0 0 8px rgba(255, 255, 255, 0.72);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      user-select: none;
+    }
+    .divide-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #b91c1c;
+      background: rgba(255, 255, 255, 0.82);
+      padding: 1px 6px;
+      border-radius: 9999px;
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      white-space: nowrap;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    /* Headwaters & Mouth Pins */
+    .endpoint-pin {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      transform: translate(-50%, -50%);
+    }
+    .endpoint-pin.source {
+      background: #10b981;
+    }
+    .endpoint-pin.mouth {
+      background: #0284c7;
+    }
+
+    /* Downstream Animated Flow Overlay */
+    @keyframes flowDownstream {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+    .river-flow-downstream {
+      stroke-dasharray: 8 10;
+      animation: flowDownstream 1.15s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Leaflet Tooltip & Attribution Styling */
+    .leaflet-tooltip.custom-endpoint-tip {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: #f8fafc;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .leaflet-tooltip.custom-endpoint-tip::before {
+      border-top-color: rgba(15, 23, 42, 0.94);
+    }
+    .leaflet-control-attribution {
+      background: rgba(15, 23, 42, 0.65) !important;
+      color: #cbd5e1 !important;
+      font-size: 9px !important;
+      padding: 1px 5px !important;
+      border-top-left-radius: 6px;
+    }
+    .leaflet-control-attribution a {
+      color: #7dd3fc !important;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+  <!-- FULL-SCREEN INTERACTIVE MAP -->
+  <div id="map"></div>
+
+  <!-- TOP FLOATING BAR (Brand + Collapsible Live Nationwide Search + Controls) -->
+  <header class="fixed top-0 left-0 right-0 z-[1000] pointer-events-none safe-top px-3">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2 pointer-events-auto">
+
+      <!-- Left: Compact Brand Badge -->
+      <div id="brandBadge" class="flex items-center gap-2 bg-slate-900/88 backdrop-blur-md border border-slate-700/75 rounded-xl shadow-lg px-3 py-2 shrink-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]"></span>
+        <span class="text-xs sm:text-sm font-bold tracking-tight text-white">RiverAtlas <span class="text-sky-400">US</span></span>
+      </div>
+
+      <!-- Collapsible Nationwide Search Bar -->
+      <div id="searchContainer" class="hidden relative flex-1 min-w-0">
+        <div class="flex items-center bg-slate-900/94 backdrop-blur-md border border-sky-500/60 rounded-xl shadow-lg px-3 py-2">
+          <svg id="searchIcon" class="w-4 h-4 text-sky-400 shrink-0 mr-2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <svg id="searchSpinner" class="hidden w-4 h-4 text-sky-400 animate-spin shrink-0 mr-2" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            autocomplete="off"
+            placeholder="Search any US river (e.g. Los Angeles, Kern, Satilla)..."
+            class="w-full bg-transparent text-sm text-slate-100 placeholder-slate-400 focus:outline-none"
+          />
+          <button id="closeSearchBtn" class="text-slate-400 hover:text-white ml-1.5 p-0.5" aria-label="Close search">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <ul id="searchResults" class="hidden absolute left-0 right-0 mt-1.5 max-h-72 overflow-y-auto bg-slate-900/96 backdrop-blur-md border border-slate-700/80 rounded-xl shadow-2xl divide-y divide-slate-800 z-[1100]"></ul>
+      </div>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Search Trigger Button -->
+        <button
+          id="openSearchBtn"
+          class="flex items-center justify-center p-2.5 rounded-xl bg-slate-900/88 hover:bg-slate-800 text-sky-400 shadow-lg border border-slate-700/75 backdrop-blur-md transition active:scale-95"
+          aria-label="Search any US river"
+          title="Search any US river"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </button>
+
+        <!-- Labels Toggle Button -->
+        <button
+          id="labelsToggleBtn"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-600/90 hover:bg-sky-500 text-white text-xs font-semibold shadow-lg border border-sky-400/40 backdrop-blur-md transition active:scale-95"
+          title="Toggle river name labels"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+          </svg>
+          <span id="labelsBtnText" class="hidden sm:inline">Labels ON</span>
+        </button>
+
+        <!-- Regional Drills Button -->
+        <button
+          id="drillsBtn"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900/88 hover:bg-slate-800 text-slate-100 text-xs font-semibold shadow-lg border border-slate-700/75 backdrop-blur-md transition active:scale-95"
+          title="Regional River Drills"
+        >
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span>Drills</span>
+        </button>
+
+        <!-- Layers / Settings Button -->
+        <button
+          id="layersBtn"
+          class="flex items-center justify-center p-2.5 rounded-xl bg-slate-900/88 hover:bg-slate-800 text-slate-100 shadow-lg border border-slate-700/75 backdrop-blur-md transition active:scale-95"
+          aria-label="Map Layers and Settings"
+          title="Map Layers & Settings"
+        >
+          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ACTIVE DRILL PROMPT BANNER -->
+    <div id="drillBanner" class="hidden max-w-xl mx-auto mt-2.5 pointer-events-auto bg-slate-900/95 backdrop-blur-md border border-amber-500/50 rounded-2xl shadow-2xl px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="drillRegionTag" class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">Regional Drill</span>
+            <span id="drillProgress" class="text-[11px] font-semibold text-slate-400">1 / 12</span>
+          </div>
+          <p id="drillPrompt" class="text-base sm:text-lg font-bold text-white truncate mt-0.5">Find: Mississippi River</p>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="text-[10px] uppercase text-slate-400">Streak</div>
+          <div id="drillStreak" class="text-sm font-bold text-amber-400">0</div>
+        </div>
+      </div>
+      <div class="mt-2.5 flex items-center justify-between gap-2">
+        <p id="drillFeedback" class="text-xs text-slate-300 truncate">Tap the river line on the map.</p>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="drillHintBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-sky-300 border border-slate-700 transition">Hint</button>
+          <button id="drillSkipBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 border border-slate-700 transition">Skip</button>
+          <button id="drillExitBtn" class="px-2.5 py-1 rounded-lg bg-rose-600/85 hover:bg-rose-600 text-xs font-medium text-white transition">Exit</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BOTTOM-LEFT STATUS STACK -->
+  <div id="statusStack" class="fixed bottom-4 left-3 z-[900] flex flex-col items-start gap-1.5 pointer-events-none safe-bottom transition-all duration-300">
+    <!-- Watershed Legend (Shown only when Watershed Colors ON) -->
+    <div id="watershedLegend" class="hidden pointer-events-auto bg-slate-900/90 backdrop-blur-md border border-slate-700/75 rounded-xl px-3 py-2 shadow-lg max-w-[235px]">
+      <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Watershed Basins</div>
+      <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] text-slate-200">
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0284c7]"></span>Mississippi</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#d97706]"></span>Colorado</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#059669]"></span>Columbia/PNW</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#dc2626]"></span>Gulf / Rio Gr.</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#7c3aed]"></span>Atlantic Slope</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0891b2]"></span>Great Basin/CA</span>
+      </div>
+    </div>
+
+    <!-- Live Data Tier & USGS Fetch Pill -->
+    <div class="flex items-center gap-2 bg-slate-900/90 backdrop-blur-md border border-slate-700/75 rounded-full px-3 py-1.5 shadow-lg text-xs text-slate-200">
+      <svg id="tierSpinner" class="hidden w-3.5 h-3.5 text-sky-400 animate-spin shrink-0" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+      </svg>
+      <span id="tierDot" class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+      <span id="zoomTierText" class="font-medium">Major Rivers • Zoom in for USGS 1:1M</span>
+    </div>
+  </div>
+
+  <!-- RIVER DETAIL BOTTOM SHEET (Tap-to-Highlight) -->
+  <section
+    id="riverDrawer"
+    class="fixed bottom-0 left-0 right-0 z-[1050] transform translate-y-full transition-transform duration-300 ease-out px-3 pb-3 safe-bottom pointer-events-none"
+  >
+    <div class="max-w-xl mx-auto bg-slate-900/95 backdrop-blur-lg border border-slate-700/80 rounded-2xl shadow-2xl p-4 pointer-events-auto max-h-[65dvh] overflow-y-auto no-scrollbar">
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 id="drawerRiverName" class="text-lg font-bold text-white leading-tight">Mississippi River</h2>
+            <span id="drawerTierBadge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide bg-sky-500/20 text-sky-300 border border-sky-500/30">Major River</span>
+            <span id="drawerStudiedBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">✓ Studied</span>
+          </div>
+          <div class="flex items-center flex-wrap gap-x-3 gap-y-0.5 mt-1 text-xs">
+            <span id="drawerLength" class="text-amber-300 font-semibold">2,340 mi</span>
+            <span id="drawerStates" class="text-slate-300 font-medium"></span>
+            <span id="drawerElevDrop" class="text-slate-400 font-medium"></span>
+            <span id="drawerFullRouteLoading" class="hidden inline-flex items-center gap-1 text-[11px] text-sky-400">
+              <svg class="w-3 h-3 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+              </svg>
+              Loading full route...
+            </span>
+          </div>
+        </div>
+        <button id="closeDrawerBtn" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition shrink-0" aria-label="Close river card">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Topographic Route Note -->
+      <p id="drawerTopoNote" class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+
+      <!-- Hydrologic Network Connections (Parent & Tributaries Chips) -->
+      <div id="drawerNetworkBox" class="mt-3 space-y-2">
+        <div id="drawerParentRow" class="hidden flex items-center flex-wrap gap-1.5 text-xs">
+          <span class="text-slate-400 font-medium">Flows into:</span>
+          <button id="drawerParentChip" class="px-2.5 py-0.5 rounded-full bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 border border-sky-400/40 font-semibold transition"></button>
+        </div>
+        <div id="drawerTribsRow" class="hidden flex items-center flex-wrap gap-1.5 text-xs">
+          <span class="text-slate-400 font-medium">Tributaries:</span>
+          <div id="drawerTribsList" class="inline-flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Expandable Watershed Info (Hidden by Default) -->
+      <div class="mt-3">
+        <button id="toggleWatershedInfoBtn" class="text-xs font-medium text-sky-400 hover:text-sky-300 flex items-center gap-1 transition">
+          <svg id="watershedChevron" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+          <span>Show Watershed Info</span>
+        </button>
+        <div id="drawerWatershedBox" class="hidden mt-2 p-2.5 rounded-xl bg-slate-800/85 border border-slate-700/70 text-xs text-slate-300 grid grid-cols-1
